@@ -1,0 +1,1580 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2"/>
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1"/>
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3"/>
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4"/>
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required"/>
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="AccountModel_Action_Login" xml:space="preserve">
+    <value>Login</value>
+  </data>
+    <data name="AccountModel_Action_Switch" xml:space="preserve">
+    <value>Switch</value>
+  </data>
+    <data name="AccountModel_Error_LogoutFailed" xml:space="preserve">
+    <value>Logout failed</value>
+  </data>
+    <data name="AccountModel_Info_SwitchUser" xml:space="preserve">
+    <value>Current user switched to {0}</value>
+  </data>
+    <data name="AccountModel_LoginType_Cookies" xml:space="preserve">
+    <value>Cookie Login</value>
+  </data>
+    <data name="AccountModel_LoginType_Password" xml:space="preserve">
+    <value>Password Login</value>
+  </data>
+    <data name="AccountModel_LoginType_VerifyCode" xml:space="preserve">
+    <value>SMS Login</value>
+  </data>
+    <data name="AccountModel_Platform_Desktop" xml:space="preserve">
+    <value>Desktop</value>
+  </data>
+    <data name="AccountModel_Platform_Mobile" xml:space="preserve">
+    <value>Mobile</value>
+  </data>
+    <data name="AccountModel_Platform_Unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+    <data name="AccountModel_State_Current" xml:space="preserve">
+    <value>Current</value>
+  </data>
+    <data name="AccountModel_State_Offline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+    <data name="AccountModel_State_Online" xml:space="preserve">
+    <value>Online</value>
+  </data>
+    <data name="AccountModel_Success_Logout" xml:space="preserve">
+    <value>{0} logged out</value>
+  </data>
+    <data name="AccountModel_Type_Com4399" xml:space="preserve">
+    <value>4399 Mobile</value>
+  </data>
+    <data name="AccountModel_Type_Cookies" xml:space="preserve">
+    <value>Cookies</value>
+  </data>
+    <data name="AccountModel_Type_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+    <data name="AccountModel_Type_Mobile" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+    <data name="AccountModel_Type_Pc4399" xml:space="preserve">
+    <value>4399 Desktop</value>
+  </data>
+    <data name="AccountModel_Type_Random4399" xml:space="preserve">
+    <value>4399 Random</value>
+  </data>
+    <data name="AccountModel_Type_Unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+    <data name="AccountModel_Warning_HasInstance" xml:space="preserve">
+    <value>Account has active game instances</value>
+  </data>
+    <data name="AccountModel_Warning_NotFound" xml:space="preserve">
+    <value>Account not found</value>
+  </data>
+    <data name="AccountModel_Warning_NotOnline" xml:space="preserve">
+    <value>Account is not online</value>
+  </data>
+    <data name="AccountTable_Button_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+    <data name="AccountTable_Button_Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+    <data name="AccountTable_Button_Logout" xml:space="preserve">
+    <value>Sign Out</value>
+  </data>
+    <data name="AccountTable_Header_CreateTime" xml:space="preserve">
+    <value>Created At</value>
+  </data>
+    <data name="AccountTable_Header_LastLogin" xml:space="preserve">
+    <value>Last Login</value>
+  </data>
+    <data name="AccountTable_Header_LoginType" xml:space="preserve">
+    <value>Login Method</value>
+  </data>
+    <data name="AccountTable_Header_Notes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+    <data name="AccountTable_Header_Operations" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+    <data name="AccountTable_Header_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+    <data name="AccountTable_Header_Type" xml:space="preserve">
+    <value>Platform</value>
+  </data>
+    <data name="AccountTable_Header_UserId" xml:space="preserve">
+    <value>User ID</value>
+  </data>
+    <data name="AccountTable_Header_Username" xml:space="preserve">
+    <value>Username</value>
+  </data>
+    <data name="AccountTable_Label_SelectedCount" xml:space="preserve">
+    <value>Selected {0} items</value>
+  </data>
+    <data name="AccountViewModel_Error_LoginFailed" xml:space="preserve">
+    <value>Login failed</value>
+  </data>
+    <data name="AccountViewModel_Success_Login" xml:space="preserve">
+    <value>{0} logged in</value>
+  </data>
+    <data name="AccountViewModel_Success_Switch" xml:space="preserve">
+    <value>{0} switched</value>
+  </data>
+    <data name="Account_Button_CreateNew" xml:space="preserve">
+    <value>Create Account</value>
+  </data>
+    <data name="Account_Button_Import" xml:space="preserve">
+    <value>Import Account</value>
+  </data>
+    <data name="Account_Button_Random4399" xml:space="preserve">
+    <value>Random 4399 Account</value>
+  </data>
+    <data name="Account_Dialog_EditNotesMessage" xml:space="preserve">
+    <value>Enter a recognizable note for this account</value>
+  </data>
+    <data name="Account_Dialog_EditNotesTitle" xml:space="preserve">
+    <value>Enter Account Notes</value>
+  </data>
+    <data name="Account_Error_DeleteFailed" xml:space="preserve">
+    <value>Failed to delete accounts</value>
+  </data>
+    <data name="Account_Error_ExportFailed" xml:space="preserve">
+    <value>Failed to export accounts</value>
+  </data>
+    <data name="Account_Message_UsingCachedCookie" xml:space="preserve">
+    <value>Logging in with cached cookie</value>
+  </data>
+    <data name="Account_Tab_Desktop" xml:space="preserve">
+    <value>Desktop</value>
+  </data>
+    <data name="Account_Tab_Mobile" xml:space="preserve">
+    <value>Mobile</value>
+  </data>
+    <data name="Account_Title" xml:space="preserve">
+    <value>Account</value>
+  </data>
+    <data name="AddAccountDialog_Button_GetCode" xml:space="preserve">
+    <value>Get Code</value>
+  </data>
+    <data name="AddAccountDialog_Button_LoginDesktop" xml:space="preserve">
+    <value>Desktop Login</value>
+  </data>
+    <data name="AddAccountDialog_Button_LoginMobile" xml:space="preserve">
+    <value>Mobile Login</value>
+  </data>
+    <data name="AddAccountDialog_Button_RandomRegister" xml:space="preserve">
+    <value>Random Register</value>
+  </data>
+    <data name="AddAccountDialog_Label_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+    <data name="AddAccountDialog_Label_Mobile" xml:space="preserve">
+    <value>Phone Number</value>
+  </data>
+    <data name="AddAccountDialog_Label_Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+    <data name="AddAccountDialog_Label_Username" xml:space="preserve">
+    <value>Username</value>
+  </data>
+    <data name="AddAccountDialog_Label_VerifyCode" xml:space="preserve">
+    <value>Verification Code</value>
+  </data>
+    <data name="AddAccountDialog_Tab_4399COM" xml:space="preserve">
+    <value>4399COM</value>
+  </data>
+    <data name="AddAccountDialog_Tab_4399PC" xml:space="preserve">
+    <value>4399PC</value>
+  </data>
+    <data name="AddAccountDialog_Tab_Cookies" xml:space="preserve">
+    <value>Cookies</value>
+  </data>
+    <data name="AddAccountDialog_Tab_Email163" xml:space="preserve">
+    <value>Email</value>
+  </data>
+    <data name="AddAccountDialog_Tab_MobilePassword" xml:space="preserve">
+    <value>Password</value>
+  </data>
+    <data name="AddAccountDialog_Tab_MobileVerification" xml:space="preserve">
+    <value>Verification</value>
+  </data>
+    <data name="AddAccountDialog_Title" xml:space="preserve">
+    <value>Create Account</value>
+  </data>
+    <data name="AddAccount_Error_EnterCookie" xml:space="preserve">
+    <value>Please enter cookies</value>
+  </data>
+    <data name="AddAccount_Error_EnterEmail" xml:space="preserve">
+    <value>Please enter an email address</value>
+  </data>
+    <data name="AddAccount_Error_EnterMobile" xml:space="preserve">
+    <value>Please enter a phone number</value>
+  </data>
+    <data name="AddAccount_Error_EnterPassword" xml:space="preserve">
+    <value>Please enter a password</value>
+  </data>
+    <data name="AddAccount_Error_EnterUsername" xml:space="preserve">
+    <value>Please enter a username</value>
+  </data>
+    <data name="AddAccount_Error_EnterVerifyCode" xml:space="preserve">
+    <value>Please enter the verification code</value>
+  </data>
+    <data name="AddAccount_Error_InvalidCookie" xml:space="preserve">
+    <value>Please enter valid cookies</value>
+  </data>
+    <data name="AddAccount_Error_LoginFailed" xml:space="preserve">
+    <value>Login failed</value>
+  </data>
+    <data name="AddAccount_Error_RegisterFailed" xml:space="preserve">
+    <value>Registration failed</value>
+  </data>
+    <data name="AddAccount_Message_RegisterSuccess" xml:space="preserve">
+    <value>Registration successful</value>
+  </data>
+    <data name="Bedrock_Message_EmulatorStarted" xml:space="preserve">
+    <value>HD emulator started successfully</value>
+  </data>
+    <data name="ChatManager_SystemMessage" xml:space="preserve">
+    <value>System Message</value>
+  </data>
+    <data name="Chat_Button_Send" xml:space="preserve">
+    <value>Send</value>
+  </data>
+    <data name="Chat_Error_SendMessage" xml:space="preserve">
+    <value>Failed to send message</value>
+  </data>
+    <data name="Chat_Placeholder_Input" xml:space="preserve">
+    <value>Start a conversation...</value>
+  </data>
+    <data name="Chat_Title" xml:space="preserve">
+    <value>Chat</value>
+  </data>
+    <data name="Chat_Warning_EnterMessage" xml:space="preserve">
+    <value>Please enter a message</value>
+  </data>
+    <data name="Common_Button_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+    <data name="Common_Button_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+    <data name="Common_Button_Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+    <data name="Common_Button_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+    <data name="Common_Button_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+    <data name="Common_Button_Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+    <data name="Common_Button_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+    <data name="Common_Error_EmptyConfig" xml:space="preserve">
+    <value>Configuration is empty</value>
+  </data>
+    <data name="Common_Error_GameNotSupported" xml:space="preserve">
+    <value>This game is not supported</value>
+  </data>
+    <data name="Common_Error_GetUserInfo" xml:space="preserve">
+    <value>Failed to get user info</value>
+  </data>
+    <data name="Common_Error_NoGameSelected" xml:space="preserve">
+    <value>No game selected</value>
+  </data>
+    <data name="Common_Error_RefreshUser" xml:space="preserve">
+    <value>Failed to refresh user</value>
+  </data>
+    <data name="Common_Label_CoinsUnit" xml:space="preserve">
+    <value> coins</value>
+  </data>
+    <data name="Common_Label_EnergyUnit" xml:space="preserve">
+    <value> pts</value>
+  </data>
+    <data name="Common_Label_Loading" xml:space="preserve">
+    <value>Loading</value>
+  </data>
+    <data name="Common_Label_Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+    <data name="Common_Label_Or" xml:space="preserve">
+    <value>or</value>
+  </data>
+    <data name="Common_Label_Permanent" xml:space="preserve">
+    <value>Permanent</value>
+  </data>
+    <data name="Common_Label_PointsUnit" xml:space="preserve">
+    <value> pts</value>
+  </data>
+    <data name="Common_Label_Tip" xml:space="preserve">
+    <value>Info</value>
+  </data>
+    <data name="Common_Message_GameStarted" xml:space="preserve">
+    <value>Game launched</value>
+  </data>
+    <data name="Common_Message_RefreshSuccess" xml:space="preserve">
+    <value>Refreshed</value>
+  </data>
+    <data name="Common_Message_SetNicknameSuccess" xml:space="preserve">
+    <value>Nickname set to {0}</value>
+  </data>
+    <data name="Common_Placeholder_Search" xml:space="preserve">
+    <value>Press Enter to search</value>
+  </data>
+    <data name="Common_Success_CopiedToClipboard" xml:space="preserve">
+    <value>Copied to clipboard</value>
+  </data>
+    <data name="Common_Warning_CharacterAlreadyStarted" xml:space="preserve">
+    <value>This character is already running</value>
+  </data>
+    <data name="Common_Warning_FeatureNotSupported" xml:space="preserve">
+    <value>This feature is not supported</value>
+  </data>
+    <data name="Common_Warning_SelectCharacter" xml:space="preserve">
+    <value>Please select a character first</value>
+  </data>
+    <data name="Common_Warning_ShadowClientAlreadyStarted" xml:space="preserve">
+    <value>Shadow client is already running</value>
+  </data>
+    <data name="Common_Warning_VersionNotSupported" xml:space="preserve">
+    <value>This feature is not supported in the current version</value>
+  </data>
+    <data name="DesktopCharacters_Button_AddCharacter" xml:space="preserve">
+    <value>Add Character</value>
+  </data>
+    <data name="DesktopCharacters_Button_Back" xml:space="preserve">
+    <value>Back to List</value>
+  </data>
+    <data name="DesktopCharacters_Button_LaunchEchoClient" xml:space="preserve">
+    <value>Launch Echo Client</value>
+  </data>
+    <data name="DesktopCharacters_Button_LaunchEchoClientV1" xml:space="preserve">
+    <value>Launch Echo Client V1</value>
+  </data>
+    <data name="DesktopCharacters_Button_LaunchEchoClientV2" xml:space="preserve">
+    <value>Launch Echo Client V2</value>
+  </data>
+    <data name="DesktopCharacters_Button_LaunchGame" xml:space="preserve">
+    <value>Launch Game</value>
+  </data>
+    <data name="DesktopCharacters_Button_LaunchHeadlessShadowClient" xml:space="preserve">
+    <value>Launch Ender Client</value>
+  </data>
+    <data name="DesktopCharacters_Button_LaunchShadowClient" xml:space="preserve">
+    <value>Launch Shadow Client</value>
+  </data>
+    <data name="DesktopCharacters_Button_LaunchShadowClientV1" xml:space="preserve">
+    <value>Launch Shadow Client V1</value>
+  </data>
+    <data name="DesktopCharacters_Button_LaunchShadowClientV2" xml:space="preserve">
+    <value>Launch Shadow Client V2</value>
+  </data>
+    <data name="DesktopCharacters_Button_RandomCharacter" xml:space="preserve">
+    <value>Random Character</value>
+  </data>
+    <data name="DesktopCharacters_Button_Resources" xml:space="preserve">
+    <value>Resources</value>
+  </data>
+    <data name="DesktopCharacters_Button_StartProxy" xml:space="preserve">
+    <value>Start Proxy</value>
+  </data>
+    <data name="DesktopCharacters_Dialog_AddMessage" xml:space="preserve">
+    <value>Enter the name of the character you want to add</value>
+  </data>
+    <data name="DesktopCharacters_Dialog_AddTitle" xml:space="preserve">
+    <value>Enter Character Name</value>
+  </data>
+    <data name="DesktopCharacters_Label_AvailableCharacters" xml:space="preserve">
+    <value>Available Characters</value>
+  </data>
+    <data name="DesktopCharacters_Label_ShadowClientProOnly" xml:space="preserve">
+    <value>Pro exclusive</value>
+  </data>
+    <data name="DesktopCharacters_Menu_EchoClient" xml:space="preserve">
+    <value>Launch Echo Client</value>
+  </data>
+    <data name="DesktopCharacters_Menu_EchoClientV1" xml:space="preserve">
+    <value>Echo Client V1</value>
+  </data>
+    <data name="DesktopCharacters_Menu_EchoClientV2" xml:space="preserve">
+    <value>Echo Client V2</value>
+  </data>
+    <data name="DesktopCharacters_Menu_ShadowClient" xml:space="preserve">
+    <value>Launch Shadow Client</value>
+  </data>
+    <data name="DesktopCharacters_Menu_ShadowClientV1" xml:space="preserve">
+    <value>Shadow Client V1</value>
+  </data>
+    <data name="DesktopCharacters_Menu_ShadowClientV2" xml:space="preserve">
+    <value>Shadow Client V2</value>
+  </data>
+    <data name="DesktopCharacters_Tab_Config" xml:space="preserve">
+    <value>Config</value>
+  </data>
+    <data name="DesktopCharacters_Tab_Users" xml:space="preserve">
+    <value>Users</value>
+  </data>
+    <data name="DesktopGameCard_Button_FastStart" xml:space="preserve">
+    <value>Quick Launch</value>
+  </data>
+    <data name="DesktopGameCard_Button_Favorite" xml:space="preserve">
+    <value>Favorite</value>
+  </data>
+    <data name="DesktopGameCard_Button_Unfavorite" xml:space="preserve">
+    <value>Unfavorite</value>
+  </data>
+    <data name="Desktop_Button_ApplySkin" xml:space="preserve">
+    <value>Apply Skin</value>
+  </data>
+    <data name="Desktop_Dialog_PasswordMessage" xml:space="preserve">
+    <value>Enter the password for this rental game server</value>
+  </data>
+    <data name="Desktop_Dialog_PasswordTitle" xml:space="preserve">
+    <value>Enter Password</value>
+  </data>
+    <data name="Desktop_Empty_Favorites" xml:space="preserve">
+    <value>No favorite games yet</value>
+  </data>
+    <data name="Desktop_Empty_FavoritesSearch" xml:space="preserve">
+    <value>No favorites found for "{0}"</value>
+  </data>
+    <data name="Desktop_Empty_LanGames" xml:space="preserve">
+    <value>No LAN rooms available</value>
+  </data>
+    <data name="Desktop_Empty_LanGamesSearch" xml:space="preserve">
+    <value>No rooms found for "{0}"</value>
+  </data>
+    <data name="Desktop_Empty_NetGames" xml:space="preserve">
+    <value>No online games available</value>
+  </data>
+    <data name="Desktop_Empty_NetGamesSearch" xml:space="preserve">
+    <value>No online games found for "{0}"</value>
+  </data>
+    <data name="Desktop_Empty_RentalGames" xml:space="preserve">
+    <value>No rental games available</value>
+  </data>
+    <data name="Desktop_Empty_RentalGamesSearch" xml:space="preserve">
+    <value>No rental games found for "{0}"</value>
+  </data>
+    <data name="Desktop_Empty_Skins" xml:space="preserve">
+    <value>No skins available</value>
+  </data>
+    <data name="Desktop_Empty_SkinsOwned" xml:space="preserve">
+    <value>No owned skins yet</value>
+  </data>
+    <data name="Desktop_Empty_SkinsSearch" xml:space="preserve">
+    <value>No skins found for "{0}"</value>
+  </data>
+    <data name="Desktop_Error_AddCharacterFailed" xml:space="preserve">
+    <value>Failed to add character</value>
+  </data>
+    <data name="Desktop_Error_AddCharacterRetryFailed" xml:space="preserve">
+    <value>Failed after {0} attempts</value>
+  </data>
+    <data name="Desktop_Error_ApplySkinFailed" xml:space="preserve">
+    <value>Failed to apply skin</value>
+  </data>
+    <data name="Desktop_Error_GetGameConfigFailed" xml:space="preserve">
+    <value>Failed to get game config</value>
+  </data>
+    <data name="Desktop_Error_LoadCharactersFailed" xml:space="preserve">
+    <value>Failed to load characters</value>
+  </data>
+    <data name="Desktop_Error_LoadGamesFailed" xml:space="preserve">
+    <value>Failed to load games</value>
+  </data>
+    <data name="Desktop_Error_LoadLanGamesFailed" xml:space="preserve">
+    <value>Failed to load LAN games</value>
+  </data>
+    <data name="Desktop_Error_LoadNetGamesFailed" xml:space="preserve">
+    <value>Failed to load online games</value>
+  </data>
+    <data name="Desktop_Error_LoadRentalGamesFailed" xml:space="preserve">
+    <value>Failed to load rental games</value>
+  </data>
+    <data name="Desktop_Error_LoadSkinFailed" xml:space="preserve">
+    <value>Failed to load skin</value>
+  </data>
+    <data name="Desktop_Error_LoadSkinsFailed" xml:space="preserve">
+    <value>Failed to load skins</value>
+  </data>
+    <data name="Desktop_Error_ProxyNotSupported" xml:space="preserve">
+    <value>Proxy service is not supported for this game</value>
+  </data>
+    <data name="Desktop_Error_StartGameFailed" xml:space="preserve">
+    <value>Failed to start game</value>
+  </data>
+    <data name="Desktop_Error_StartProxyFailed" xml:space="preserve">
+    <value>Failed to start proxy service</value>
+  </data>
+    <data name="Desktop_Error_StartShadowClientFailed" xml:space="preserve">
+    <value>Failed to start shadow client</value>
+  </data>
+    <data name="Desktop_Filter_All" xml:space="preserve">
+    <value>All</value>
+  </data>
+    <data name="Desktop_Filter_Favorites" xml:space="preserve">
+    <value>Favorites</value>
+  </data>
+    <data name="Desktop_Filter_LanGames" xml:space="preserve">
+    <value>LAN Games</value>
+  </data>
+    <data name="Desktop_Filter_NetGames" xml:space="preserve">
+    <value>Online Games</value>
+  </data>
+    <data name="Desktop_Filter_RentalGames" xml:space="preserve">
+    <value>Rental Games</value>
+  </data>
+    <data name="Desktop_Filter_SkinAll" xml:space="preserve">
+    <value>All</value>
+  </data>
+    <data name="Desktop_Filter_SkinOwned" xml:space="preserve">
+    <value>Owned</value>
+  </data>
+    <data name="Desktop_Filter_Skins" xml:space="preserve">
+    <value>Skins</value>
+  </data>
+    <data name="Desktop_Label_Connected" xml:space="preserve">
+    <value>Connected</value>
+  </data>
+    <data name="Desktop_Label_EchoClientTitle" xml:space="preserve">
+    <value>{0} - Echo Client</value>
+  </data>
+    <data name="Desktop_Label_EchoClientV1Title" xml:space="preserve">
+    <value>{0} - Echo Client V1</value>
+  </data>
+    <data name="Desktop_Label_EchoClientV2Title" xml:space="preserve">
+    <value>{0} - Echo Client V2</value>
+  </data>
+    <data name="Desktop_Label_HeadlessShadowClientTitle" xml:space="preserve">
+    <value>{0} - Ender Client</value>
+  </data>
+    <data name="Desktop_Label_NotConnected" xml:space="preserve">
+    <value>Not connected</value>
+  </data>
+    <data name="Desktop_Label_ShadowClientTitle" xml:space="preserve">
+    <value>{0} - Shadow Client</value>
+  </data>
+    <data name="Desktop_Label_ShadowClientV1Title" xml:space="preserve">
+    <value>{0} - Shadow Client V1</value>
+  </data>
+    <data name="Desktop_Label_ShadowClientV2Title" xml:space="preserve">
+    <value>{0} - Shadow Client V2</value>
+  </data>
+    <data name="Desktop_Message_CharacterAdded" xml:space="preserve">
+    <value>Character added: {0}</value>
+  </data>
+    <data name="Desktop_Message_FastStarting" xml:space="preserve">
+    <value>Fast starting {0}</value>
+  </data>
+    <data name="Desktop_Message_GameStarted" xml:space="preserve">
+    <value>Game started successfully</value>
+  </data>
+    <data name="Desktop_Message_LaunchingEchoClientTitle" xml:space="preserve">
+    <value>Starting Echo Client</value>
+  </data>
+    <data name="Desktop_Message_LaunchingEnderClientTitle" xml:space="preserve">
+    <value>Starting Ender Client</value>
+  </data>
+    <data name="Desktop_Message_LaunchingShadowClientContent" xml:space="preserve">
+    <value>Wait for the “Ready” notification.</value>
+  </data>
+    <data name="Desktop_Message_LaunchingShadowClientTitle" xml:space="preserve">
+    <value>Starting Shadow Client</value>
+  </data>
+    <data name="Desktop_Message_ProxyStarted" xml:space="preserve">
+    <value>Proxy service started</value>
+  </data>
+    <data name="Desktop_Message_SkinApplied" xml:space="preserve">
+    <value>Skin set to {0}</value>
+  </data>
+    <data name="Desktop_Section_Favorites" xml:space="preserve">
+    <value>Favorited Games</value>
+  </data>
+    <data name="Desktop_Section_NetGames" xml:space="preserve">
+    <value>Online Games</value>
+  </data>
+    <data name="Desktop_Section_RentalGames" xml:space="preserve">
+    <value>Online Rental Games</value>
+  </data>
+    <data name="Desktop_Title" xml:space="preserve">
+    <value>Desktop</value>
+  </data>
+    <data name="Desktop_Warning_ShadowClientSingleInstance" xml:space="preserve">
+    <value>This version of NeoForge can run only one Shadow, Echo, or Ender Client at a time. Close the active client before starting another.</value>
+  </data>
+    <data name="DragDropOverlay_Label_DropHere" xml:space="preserve">
+    <value>Drop files here</value>
+  </data>
+    <data name="EventManager_Error_UpdateUser" xml:space="preserve">
+    <value>Failed to update user info</value>
+  </data>
+    <data name="EventManager_Message_EchoGameMounted" xml:space="preserve">
+    <value>You can connect 127.0.0.1:{0} to join the server.</value>
+  </data>
+    <data name="EventManager_Message_EnderGameMountedTitle" xml:space="preserve">
+    <value>Ender client {0} mounted</value>
+  </data>
+    <data name="EventManager_Message_OrderNumber" xml:space="preserve">
+    <value>Order number: {0}</value>
+  </data>
+    <data name="EventManager_Message_OrderPaid" xml:space="preserve">
+    <value>Order payment successful</value>
+  </data>
+    <data name="EventManager_Message_ShadowGameMounted" xml:space="preserve">
+    <value>You can start the proxy service to join the server.</value>
+  </data>
+    <data name="EventManager_Message_ShadowGameMountedTitle" xml:space="preserve">
+    <value>Shadow client {0} mounted</value>
+  </data>
+    <data name="GameProxyDialog_Button_Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+    <data name="GameProxyDialog_Button_TestConnection" xml:space="preserve">
+    <value>Test Connection</value>
+  </data>
+    <data name="GameProxyDialog_Label_Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+    <data name="GameProxyDialog_Label_LocalAddress" xml:space="preserve">
+    <value>Local Address</value>
+  </data>
+    <data name="GameProxyDialog_Label_Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+    <data name="GameProxyDialog_Label_PlayerName" xml:space="preserve">
+    <value>Player Nickname</value>
+  </data>
+    <data name="GameProxyDialog_Label_Port" xml:space="preserve">
+    <value>Port</value>
+  </data>
+    <data name="GameProxyDialog_Label_ProxyAddress" xml:space="preserve">
+    <value>Proxy Address</value>
+  </data>
+    <data name="GameProxyDialog_Label_ServerAddress" xml:space="preserve">
+    <value>Server Address</value>
+  </data>
+    <data name="GameProxyDialog_Label_ServerId" xml:space="preserve">
+    <value>Server ID</value>
+  </data>
+    <data name="GameProxyDialog_Label_ServerName" xml:space="preserve">
+    <value>Server Name</value>
+  </data>
+    <data name="GameProxyDialog_Label_UseAuthentication" xml:space="preserve">
+    <value>Use Authentication</value>
+  </data>
+    <data name="GameProxyDialog_Label_UseSocks5" xml:space="preserve">
+    <value>Use Socks5 Proxy</value>
+  </data>
+    <data name="GameProxyDialog_Label_Username" xml:space="preserve">
+    <value>Username</value>
+  </data>
+    <data name="GameProxyDialog_Label_Version" xml:space="preserve">
+    <value>Version</value>
+  </data>
+    <data name="GameProxyDialog_Message_Connected" xml:space="preserve">
+    <value>Connected</value>
+  </data>
+    <data name="GameProxyDialog_Message_Failed" xml:space="preserve">
+    <value>Connection failed</value>
+  </data>
+    <data name="GameProxyDialog_Message_Testing" xml:space="preserve">
+    <value>Testing...</value>
+  </data>
+    <data name="GameProxyDialog_Placeholder_ProxyAddress" xml:space="preserve">
+    <value>e.g. 127.0.0.1</value>
+  </data>
+    <data name="GameProxyDialog_Tab_BasicInfo" xml:space="preserve">
+    <value>Basic Info</value>
+  </data>
+    <data name="GameProxyDialog_Tab_NetworkSettings" xml:space="preserve">
+    <value>Network Settings</value>
+  </data>
+    <data name="GameResourceDialog_Button_OpenFolder" xml:space="preserve">
+    <value>Open Folder</value>
+  </data>
+    <data name="GameResourceDialog_Label_SupportedFormats" xml:space="preserve">
+    <value>Supports .jar / .zip format</value>
+  </data>
+    <data name="GameResourceDialog_Tab_Mods" xml:space="preserve">
+    <value>Mods</value>
+  </data>
+    <data name="GameResourceDialog_Tab_ResourcePacks" xml:space="preserve">
+    <value>Resource Packs</value>
+  </data>
+    <data name="GameResourceDialog_Tab_Shaders" xml:space="preserve">
+    <value>Shaders</value>
+  </data>
+    <data name="GameResourceDialog_Title" xml:space="preserve">
+    <value>Resources</value>
+  </data>
+    <data name="GameResourceDialog_Title_DragDrop" xml:space="preserve">
+    <value>Drop files here</value>
+  </data>
+    <data name="GameResourceDialog_Tooltip_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+    <data name="GameResource_Error_AddFailed" xml:space="preserve">
+    <value>{0} add failed</value>
+  </data>
+    <data name="GameResource_Error_CannotDelete" xml:space="preserve">
+    <value>This mod cannot be deleted</value>
+  </data>
+    <data name="GameResource_Error_DeleteFailed" xml:space="preserve">
+    <value>{0} delete failed</value>
+  </data>
+    <data name="GameResource_Error_FileNotFound" xml:space="preserve">
+    <value>File not found</value>
+  </data>
+    <data name="GameResource_Error_InvalidResource" xml:space="preserve">
+    <value>Invalid resource file</value>
+  </data>
+    <data name="GameResource_Label_CoreMod" xml:space="preserve">
+    <value>{0}: Core Mod</value>
+  </data>
+    <data name="GameResource_Label_ServerMod" xml:space="preserve">
+    <value>{0}: Server Mod</value>
+  </data>
+    <data name="GameResource_Message_AddSuccess" xml:space="preserve">
+    <value>{0} added</value>
+  </data>
+    <data name="Home_Button_Referral" xml:space="preserve">
+    <value>Referral Center</value>
+  </data>
+    <data name="Home_Button_Shop" xml:space="preserve">
+    <value>Shop (Top Up / Redeem)</value>
+  </data>
+    <data name="Home_Error_LoadNotice" xml:space="preserve">
+    <value>Failed to load notification</value>
+  </data>
+    <data name="Home_Label_Coins" xml:space="preserve">
+    <value>Coins</value>
+  </data>
+    <data name="Home_Label_MassExpiration" xml:space="preserve">
+    <value>Mass Basic Expiry</value>
+  </data>
+    <data name="Home_Label_NativeProtocol" xml:space="preserve">
+    <value>Mass Pro Expiry</value>
+  </data>
+    <data name="Home_Label_NativeProtocolFreeWithBasic" xml:space="preserve">
+    <value>Basic Permanent · Pro Free</value>
+  </data>
+    <data name="Home_Label_Notification" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+    <data name="Home_Label_RegisteredAt" xml:space="preserve">
+    <value>Registered on </value>
+  </data>
+    <data name="Home_Message_LoginSuccess" xml:space="preserve">
+    <value>{0} logged in</value>
+  </data>
+    <data name="Home_Message_LoginSuccessExpiry" xml:space="preserve">
+    <value>Expiry: {0}</value>
+  </data>
+    <data name="Home_Title" xml:space="preserve">
+    <value>Home</value>
+  </data>
+    <data name="ImportAccountDialog_Button_Browse" xml:space="preserve">
+    <value>Browse Files</value>
+  </data>
+    <data name="ImportAccountDialog_Label_ImportedMiddle" xml:space="preserve">
+    <value>accounts, skipped</value>
+  </data>
+    <data name="ImportAccountDialog_Label_ImportedPrefix" xml:space="preserve">
+    <value>Successfully imported</value>
+  </data>
+    <data name="ImportAccountDialog_Label_ImportedSuffix" xml:space="preserve">
+    <value>duplicate accounts</value>
+  </data>
+    <data name="ImportAccountDialog_Label_Instructions" xml:space="preserve">
+    <value>Supports .txt files exported from Mass, or drag and drop a file below</value>
+  </data>
+    <data name="ImportAccountDialog_Label_ParsedPrefix" xml:space="preserve">
+    <value>Found</value>
+  </data>
+    <data name="ImportAccountDialog_Label_ParsedSuffix" xml:space="preserve">
+    <value>accounts, duplicates will be skipped</value>
+  </data>
+    <data name="ImportAccountDialog_Label_SupportedFormat" xml:space="preserve">
+    <value>Supports .txt format</value>
+  </data>
+    <data name="ImportAccountDialog_Title" xml:space="preserve">
+    <value>Select Account File</value>
+  </data>
+    <data name="ImportAccountDialog_Title_Complete" xml:space="preserve">
+    <value>Import Complete</value>
+  </data>
+    <data name="ImportAccountDialog_Title_DragDrop" xml:space="preserve">
+    <value>Drop file here</value>
+  </data>
+    <data name="ImportAccountDialog_Title_Preview" xml:space="preserve">
+    <value>Preview &amp; Confirm</value>
+  </data>
+    <data name="ImportAccountDialog_Title_ReleaseDrop" xml:space="preserve">
+    <value>Release to import</value>
+  </data>
+    <data name="ImportAccount_Button_Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+    <data name="ImportAccount_Button_ConfirmImport" xml:space="preserve">
+    <value>Confirm Import</value>
+  </data>
+    <data name="ImportAccount_Button_Done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+    <data name="ImportAccount_Button_Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+    <data name="ImportAccount_Error_NoValidAccount" xml:space="preserve">
+    <value>No recognizable accounts found in file. Please check the file format</value>
+  </data>
+    <data name="ImportAccount_Error_ParseFailed" xml:space="preserve">
+    <value>Failed to parse account file</value>
+  </data>
+    <data name="ImportAccount_Title_Default" xml:space="preserve">
+    <value>Import Accounts</value>
+  </data>
+    <data name="ImportAccount_Title_Done" xml:space="preserve">
+    <value>Import Accounts · Done</value>
+  </data>
+    <data name="ImportAccount_Title_Preview" xml:space="preserve">
+    <value>Import Accounts · Preview</value>
+  </data>
+    <data name="ImportAccount_Title_SelectFile" xml:space="preserve">
+    <value>Import Accounts · Select File</value>
+  </data>
+    <data name="Instance_Button_Close" xml:space="preserve">
+    <value>Close Instance</value>
+  </data>
+    <data name="Instance_Button_Resources" xml:space="preserve">
+    <value>Resources</value>
+  </data>
+    <data name="Instance_Error_CloseFailed" xml:space="preserve">
+    <value>Failed to close instance</value>
+  </data>
+    <data name="Instance_Label_CurrentState" xml:space="preserve">
+    <value>Status: </value>
+  </data>
+    <data name="Instance_Label_Executor" xml:space="preserve">
+    <value>Account</value>
+  </data>
+    <data name="Instance_Label_ExecutorFormat" xml:space="preserve">
+    <value>Account: {0}</value>
+  </data>
+    <data name="Instance_Label_GameName" xml:space="preserve">
+    <value>Game Name</value>
+  </data>
+    <data name="Instance_Label_GameNameFormat" xml:space="preserve">
+    <value>Game: {0}</value>
+  </data>
+    <data name="Instance_Label_HowToUse" xml:space="preserve">
+    <value>How to use?</value>
+  </data>
+    <data name="Instance_Label_LaunchTime" xml:space="preserve">
+    <value>Launch Time</value>
+  </data>
+    <data name="Instance_Label_LaunchTimeFormat" xml:space="preserve">
+    <value>Launch time: {0}</value>
+  </data>
+    <data name="Instance_Label_SerialNumberFormat" xml:space="preserve">
+    <value>Serial: {0}</value>
+  </data>
+    <data name="Instance_Label_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+    <data name="Instance_Message_ClosedSuccess" xml:space="preserve">
+    <value>Instance closed</value>
+  </data>
+    <data name="Instance_Operation_CancelTask" xml:space="preserve">
+    <value>Cancel Task</value>
+  </data>
+    <data name="Instance_Operation_CloseGame" xml:space="preserve">
+    <value>Close Game</value>
+  </data>
+    <data name="Instance_Operation_CloseProxy" xml:space="preserve">
+    <value>Close Proxy</value>
+  </data>
+    <data name="Instance_Operation_DeleteInstance" xml:space="preserve">
+    <value>Delete Instance</value>
+  </data>
+    <data name="Instance_Operation_Details" xml:space="preserve">
+    <value>Instance Details</value>
+  </data>
+    <data name="Instance_Operation_Resources" xml:space="preserve">
+    <value>Resources</value>
+  </data>
+    <data name="Instance_Title" xml:space="preserve">
+    <value>Instance</value>
+  </data>
+    <data name="Instance_ToolTip_EchoClientNativeProtocol" xml:space="preserve">
+    <value>After the current status changes to "You can use 127.0.0.1:port to enter the server", connect to that proxy service with a third-party client to enable the Native protocol.</value>
+  </data>
+    <data name="Instance_ToolTip_ShadowClientNativeProtocol" xml:space="preserve">
+    <value>After the current status changes to "Mounted", start any Buji Island proxy service and connect to it with a third-party client to enable the Native protocol.</value>
+  </data>
+    <data name="Login_Button_Logging" xml:space="preserve">
+    <value>Signing in…</value>
+  </data>
+    <data name="Login_Button_Login" xml:space="preserve">
+    <value>Sign In</value>
+  </data>
+    <data name="Login_Error_CheckVersionFailed" xml:space="preserve">
+    <value>Failed to check for updates</value>
+  </data>
+    <data name="Login_Error_InitDesktopServiceFailed" xml:space="preserve">
+    <value>Failed to initialize NetEase Minecraft desktop service</value>
+  </data>
+    <data name="Login_Error_InitMobileServiceFailed" xml:space="preserve">
+    <value>Failed to initialize NetEase Minecraft mobile service</value>
+  </data>
+    <data name="Login_Error_InvalidCredentials" xml:space="preserve">
+    <value>Failed to sign in to Mass account</value>
+  </data>
+    <data name="Login_Error_IrcConnectionFailed" xml:space="preserve">
+    <value>Failed to connect to IRC server</value>
+  </data>
+    <data name="Login_Error_RegisterFailed" xml:space="preserve">
+    <value>Failed to register Mass account</value>
+  </data>
+    <data name="Login_Error_ServerConnectionFailed" xml:space="preserve">
+    <value>Failed to connect to Mass server</value>
+  </data>
+    <data name="Login_Error_UnknownMethod" xml:space="preserve">
+    <value>Unknown method callback</value>
+  </data>
+    <data name="Login_Label_Account" xml:space="preserve">
+    <value>Account</value>
+  </data>
+    <data name="Login_Label_Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+    <data name="Login_Label_Security" xml:space="preserve">
+    <value>Your credentials are securely encrypted</value>
+  </data>
+    <data name="Login_Placeholder_Password" xml:space="preserve">
+    <value>Enter your password</value>
+  </data>
+    <data name="Login_Placeholder_Username" xml:space="preserve">
+    <value>Enter your username</value>
+  </data>
+    <data name="Login_Title_Subtitle" xml:space="preserve">
+    <value>Sign in or register to access all features</value>
+  </data>
+    <data name="MobileRentalGame_Label_MinLevel" xml:space="preserve">
+    <value>Min level {0}</value>
+  </data>
+    <data name="MobileRentalGame_Label_NoPassword" xml:space="preserve">
+    <value>No password</value>
+  </data>
+    <data name="MobileRentalGame_Label_PasswordRequired" xml:space="preserve">
+    <value>Password required</value>
+  </data>
+    <data name="MobileRentalGame_Label_PlayerCount" xml:space="preserve">
+    <value>Players {0}/{1}</value>
+  </data>
+    <data name="Mobile_Filter_NetGames" xml:space="preserve">
+    <value>Online Games</value>
+  </data>
+    <data name="Mobile_Filter_RentalGames" xml:space="preserve">
+    <value>Rental Games</value>
+  </data>
+    <data name="Mobile_Filter_Skins" xml:space="preserve">
+    <value>Skins</value>
+  </data>
+    <data name="Mobile_Label_BedrockVersion" xml:space="preserve">
+    <value>Bedrock</value>
+  </data>
+    <data name="Mobile_Label_NoGames" xml:space="preserve">
+    <value>No online games available</value>
+  </data>
+    <data name="Mobile_Title" xml:space="preserve">
+    <value>Mobile</value>
+  </data>
+    <data name="Nav_Label_Account" xml:space="preserve">
+    <value>Account</value>
+  </data>
+    <data name="Nav_Label_Chat" xml:space="preserve">
+    <value>Chat</value>
+  </data>
+    <data name="Nav_Label_Desktop" xml:space="preserve">
+    <value>Desktop</value>
+  </data>
+    <data name="Nav_Label_Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+    <data name="Nav_Label_Instance" xml:space="preserve">
+    <value>Instance</value>
+  </data>
+    <data name="Nav_Label_Mobile" xml:space="preserve">
+    <value>Mobile</value>
+  </data>
+    <data name="Nav_Label_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+    <data name="NicknameSettingDialog_Button_Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+    <data name="NicknameSettingDialog_Error_SetNickname" xml:space="preserve">
+    <value>Failed to set nickname</value>
+  </data>
+    <data name="NicknameSettingDialog_Label_Instruction" xml:space="preserve">
+    <value>Your account does not have a nickname yet. Please set one</value>
+  </data>
+    <data name="NicknameSettingDialog_Placeholder_Nickname" xml:space="preserve">
+    <value>Enter a nickname</value>
+  </data>
+    <data name="NicknameSettingDialog_Title" xml:space="preserve">
+    <value>Set Nickname</value>
+  </data>
+    <data name="PaymentDialog_Button_Redeem" xml:space="preserve">
+    <value>Redeem</value>
+  </data>
+    <data name="PaymentDialog_Button_RefreshOrder" xml:space="preserve">
+    <value>Recheck Order</value>
+  </data>
+    <data name="PaymentDialog_Format_OrderAt" xml:space="preserve">
+    <value>Ordered {0:yyyy-MM-dd HH:mm}</value>
+  </data>
+    <data name="PaymentDialog_Format_PayAt" xml:space="preserve">
+    <value>Paid {0:yyyy-MM-dd HH:mm}</value>
+  </data>
+    <data name="PaymentDialog_Label_AvailableCoins" xml:space="preserve">
+    <value>Available Coins</value>
+  </data>
+    <data name="PaymentDialog_Label_CoinsUnit" xml:space="preserve">
+    <value>Coins</value>
+  </data>
+    <data name="PaymentDialog_Label_Custom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+    <data name="PaymentDialog_Label_CustomDescription" xml:space="preserve">
+    <value>Enter a custom coin amount</value>
+  </data>
+    <data name="PaymentDialog_Label_Description" xml:space="preserve">
+    <value>Hover for info</value>
+  </data>
+    <data name="PaymentDialog_Label_OrderFooter" xml:space="preserve">
+    <value>Only orders from the last 7 days are shown</value>
+  </data>
+    <data name="PaymentDialog_Label_OrderPrefix" xml:space="preserve">
+    <value>Order #: </value>
+  </data>
+    <data name="PaymentDialog_Label_Paid" xml:space="preserve">
+    <value>Paid</value>
+  </data>
+    <data name="PaymentDialog_Label_RecentOrders" xml:space="preserve">
+    <value>Orders (Last 7 Days)</value>
+  </data>
+    <data name="PaymentDialog_Label_RedeemCodeHint" xml:space="preserve">
+    <value>Enter a redemption code to claim rewards</value>
+  </data>
+    <data name="PaymentDialog_Label_ScanQRCode" xml:space="preserve">
+    <value>Scan the QR code with WeChat or Alipay to complete payment</value>
+  </data>
+    <data name="PaymentDialog_Label_SuccessMessage" xml:space="preserve">
+    <value>Top-up received. Please check your balance on the home page</value>
+  </data>
+    <data name="PaymentDialog_Label_Unpaid" xml:space="preserve">
+    <value>Unpaid</value>
+  </data>
+    <data name="PaymentDialog_Placeholder_Quantity" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+    <data name="PaymentDialog_Placeholder_RedeemCode" xml:space="preserve">
+    <value>Enter redeem code</value>
+  </data>
+    <data name="PaymentDialog_Tab_OrderHistory" xml:space="preserve">
+    <value>Order History</value>
+  </data>
+    <data name="PaymentDialog_Tab_Products" xml:space="preserve">
+    <value>Redeem Products</value>
+  </data>
+    <data name="PaymentDialog_Tab_RedeemCode" xml:space="preserve">
+    <value>Redeem Code</value>
+  </data>
+    <data name="PaymentDialog_Tab_TopUp" xml:space="preserve">
+    <value>Top Up Coins</value>
+  </data>
+    <data name="PaymentDialog_Title" xml:space="preserve">
+    <value>Shop</value>
+  </data>
+    <data name="PaymentDialog_Title_RedeemCode" xml:space="preserve">
+    <value>Redeem Code</value>
+  </data>
+    <data name="PaymentDialog_Title_Success" xml:space="preserve">
+    <value>Payment Successful</value>
+  </data>
+    <data name="PaymentDialog_Tooltip_RefreshOrder" xml:space="preserve">
+    <value>Refresh order status</value>
+  </data>
+    <data name="Payment_Error_EnterRedeemCode" xml:space="preserve">
+    <value>Please enter a redeem code</value>
+  </data>
+    <data name="Payment_Error_InvalidParams" xml:space="preserve">
+    <value>Invalid parameters</value>
+  </data>
+    <data name="Payment_Error_LoadOrders" xml:space="preserve">
+    <value>Failed to load order history</value>
+  </data>
+    <data name="Payment_Error_LoadProducts" xml:space="preserve">
+    <value>Failed to load products</value>
+  </data>
+    <data name="Payment_Error_RefillFailed" xml:space="preserve">
+    <value>Failed to submit refill request</value>
+  </data>
+    <data name="Payment_Message_OrderCreated" xml:space="preserve">
+    <value>Order created: {0}</value>
+  </data>
+    <data name="Payment_Message_RedeemSuccess" xml:space="preserve">
+    <value>Redeemed successfully</value>
+  </data>
+    <data name="Payment_Message_RefillSuccess" xml:space="preserve">
+    <value>Refill order succeeded</value>
+  </data>
+    <data name="Payment_Message_TopUpSuccess" xml:space="preserve">
+    <value>Top-up successful</value>
+  </data>
+    <data name="ReferralDialog_Button_CopyCode" xml:space="preserve">
+    <value>Copy Code</value>
+  </data>
+    <data name="ReferralDialog_Button_CopyUrl" xml:space="preserve">
+    <value>Copy Link</value>
+  </data>
+    <data name="ReferralDialog_Button_RedeemCard" xml:space="preserve">
+    <value>Redeem Card Key</value>
+  </data>
+    <data name="ReferralDialog_Button_TopUpSelf" xml:space="preserve">
+    <value>Top Up Self</value>
+  </data>
+    <data name="ReferralDialog_Label_ContributedPoints" xml:space="preserve">
+    <value>Contributed Points</value>
+  </data>
+    <data name="ReferralDialog_Label_CurrentPoints" xml:space="preserve">
+    <value>Current Points</value>
+  </data>
+    <data name="ReferralDialog_Label_InviteCode" xml:space="preserve">
+    <value>My Invite Code</value>
+  </data>
+    <data name="ReferralDialog_Label_InviteUrl" xml:space="preserve">
+    <value>My Invite Link</value>
+  </data>
+    <data name="ReferralDialog_Label_InvitedPrefix" xml:space="preserve">
+    <value>Invited </value>
+  </data>
+    <data name="ReferralDialog_Label_InvitedSuffix" xml:space="preserve">
+    <value> users</value>
+  </data>
+    <data name="ReferralDialog_Label_TotalPoints" xml:space="preserve">
+    <value>Total Points</value>
+  </data>
+    <data name="ReferralDialog_Label_TotalRecharge" xml:space="preserve">
+    <value>Total Recharge</value>
+  </data>
+    <data name="ReferralDialog_Label_WhatIs" xml:space="preserve">
+    <value>What is the Referral System</value>
+  </data>
+    <data name="ReferralDialog_Tab_Customers" xml:space="preserve">
+    <value>My Referrals</value>
+  </data>
+    <data name="ReferralDialog_Tab_Earnings" xml:space="preserve">
+    <value>Earnings</value>
+  </data>
+    <data name="ReferralDialog_Tab_RedeemProducts" xml:space="preserve">
+    <value>Redeem Rewards</value>
+  </data>
+    <data name="ReferralDialog_Title" xml:space="preserve">
+    <value>Referral Center</value>
+  </data>
+    <data name="Referral_Success_InviteCodeCopied" xml:space="preserve">
+    <value>Invite code copied to clipboard</value>
+  </data>
+    <data name="Referral_Success_InviteUrlCopied" xml:space="preserve">
+    <value>Invite link copied to clipboard</value>
+  </data>
+    <data name="Referral_Success_RedeemCard" xml:space="preserve">
+    <value>Redeemed successfully. Card key copied to clipboard and saved to data\export\</value>
+  </data>
+    <data name="Referral_Warning_InsufficientPoints" xml:space="preserve">
+    <value>Insufficient points. At least 200 points are required to redeem</value>
+  </data>
+    <data name="Register_Button_Register" xml:space="preserve">
+    <value>Register</value>
+  </data>
+    <data name="Register_Button_Registering" xml:space="preserve">
+    <value>Registering…</value>
+  </data>
+    <data name="Register_Label_InviteCode" xml:space="preserve">
+    <value>Invite Code (optional)</value>
+  </data>
+    <data name="Register_Placeholder_InviteCode" xml:space="preserve">
+    <value>Enter invite code if you have one</value>
+  </data>
+    <data name="Register_Placeholder_Password" xml:space="preserve">
+    <value>Set a secure password</value>
+  </data>
+    <data name="Sessions_Error_NoDesktopLogin" xml:space="preserve">
+    <value>No desktop account logged in</value>
+  </data>
+    <data name="Sessions_Error_NoMobileLogin" xml:space="preserve">
+    <value>No mobile account logged in</value>
+  </data>
+    <data name="Settings_Button_Logout" xml:space="preserve">
+    <value>Sign Out</value>
+  </data>
+    <data name="Settings_Button_ShadowRepair" xml:space="preserve">
+    <value>Repair Game</value>
+  </data>
+    <data name="Settings_ComboBox_BackdropAcrylic" xml:space="preserve">
+    <value>Acrylic Blur</value>
+  </data>
+    <data name="Settings_ComboBox_BackdropMica" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+    <data name="Settings_ComboBox_CharacterAutoSelect" xml:space="preserve">
+    <value>Auto-select New Character</value>
+  </data>
+    <data name="Settings_ComboBox_CharacterKeepLast" xml:space="preserve">
+    <value>Keep Last Selection</value>
+  </data>
+    <data name="Settings_ComboBox_CloseAlways" xml:space="preserve">
+    <value>Always Close</value>
+  </data>
+    <data name="Settings_ComboBox_CloseFirstLogin" xml:space="preserve">
+    <value>Close on First Login</value>
+  </data>
+    <data name="Settings_ComboBox_CloseHistoryLogin" xml:space="preserve">
+    <value>Close on History Login</value>
+  </data>
+    <data name="Settings_ComboBox_CloseNever" xml:space="preserve">
+    <value>Never Close</value>
+  </data>
+    <data name="Settings_ComboBox_LanguageEnUS" xml:space="preserve">
+    <value>English</value>
+  </data>
+    <data name="Settings_ComboBox_LanguageZhCN" xml:space="preserve">
+    <value>简体中文</value>
+  </data>
+    <data name="Settings_ComboBox_LoginDirect" xml:space="preserve">
+    <value>Direct Login</value>
+  </data>
+    <data name="Settings_ComboBox_LoginPopupAuto" xml:space="preserve">
+    <value>Popup and Auto Login</value>
+  </data>
+    <data name="Settings_ComboBox_LoginPopupManual" xml:space="preserve">
+    <value>Popup Without Auto Login</value>
+  </data>
+    <data name="Settings_ComboBox_NameChinese" xml:space="preserve">
+    <value>Chinese (NetEase-style)</value>
+  </data>
+    <data name="Settings_ComboBox_NameEnglish" xml:space="preserve">
+    <value>English (Minecraft-style)</value>
+  </data>
+    <data name="Settings_ComboBox_NavAfterGame" xml:space="preserve">
+    <value>Navigate After Game Launch</value>
+  </data>
+    <data name="Settings_ComboBox_NavAfterProxy" xml:space="preserve">
+    <value>Navigate After Proxy Start</value>
+  </data>
+    <data name="Settings_ComboBox_NavAlways" xml:space="preserve">
+    <value>Always Navigate</value>
+  </data>
+    <data name="Settings_ComboBox_NavNever" xml:space="preserve">
+    <value>Never Navigate</value>
+  </data>
+    <data name="Settings_ComboBox_SelectDesktop" xml:space="preserve">
+    <value>Navigate to Desktop</value>
+  </data>
+    <data name="Settings_ComboBox_SelectMobile" xml:space="preserve">
+    <value>Navigate to Mobile</value>
+  </data>
+    <data name="Settings_ComboBox_SelectNever" xml:space="preserve">
+    <value>Never Navigate</value>
+  </data>
+    <data name="Settings_ComboBox_ThemeDark" xml:space="preserve">
+    <value>Dark Mode</value>
+  </data>
+    <data name="Settings_ComboBox_ThemeLight" xml:space="preserve">
+    <value>Light Mode</value>
+  </data>
+    <data name="Settings_ComboBox_ThemeSystem" xml:space="preserve">
+    <value>Follow System</value>
+  </data>
+    <data name="Settings_Error_CloseAllInstances" xml:space="preserve">
+    <value>Please close all game instances first</value>
+  </data>
+    <data name="Settings_Error_LogoutAllAccounts" xml:space="preserve">
+    <value>Please sign out of all game accounts first</value>
+  </data>
+    <data name="Settings_Error_ShadowRepairFailed" xml:space="preserve">
+    <value>Shadow client repair failed</value>
+  </data>
+    <data name="Settings_Error_ShadowRepairRunning" xml:space="preserve">
+    <value>Close the running shadow client game first</value>
+  </data>
+    <data name="Settings_Label_AccountDescription" xml:space="preserve">
+    <value>Manage your currently signed-in Mass account</value>
+  </data>
+    <data name="Settings_Label_AppearanceDescription" xml:space="preserve">
+    <value>Theme, background effects, and other visual settings</value>
+  </data>
+    <data name="Settings_Label_AutoLogin" xml:space="preserve">
+    <value>Auto Sign In</value>
+  </data>
+    <data name="Settings_Label_AutoLoginDescription" xml:space="preserve">
+    <value>Automatically sign in with the last used Mass account on startup</value>
+  </data>
+    <data name="Settings_Label_AutoNavInstance" xml:space="preserve">
+    <value>Navigate to Instance Page After Launch</value>
+  </data>
+    <data name="Settings_Label_AutoNavInstanceDescription" xml:space="preserve">
+    <value>When selected, automatically navigates to the corresponding instance page when a game or proxy launches successfully.</value>
+  </data>
+    <data name="Settings_Label_AutoRandomNickname" xml:space="preserve">
+    <value>Auto-set Random Launcher Nickname</value>
+  </data>
+    <data name="Settings_Label_AutoRandomNicknameDescription" xml:space="preserve">
+    <value>When enabled, a random nickname is automatically assigned after login if none is set</value>
+  </data>
+    <data name="Settings_Label_Backdrop" xml:space="preserve">
+    <value>Background Effect</value>
+  </data>
+    <data name="Settings_Label_BackdropDescription" xml:space="preserve">
+    <value>Choose the visual effect applied to the window background</value>
+  </data>
+    <data name="Settings_Label_BlockIrcMessages" xml:space="preserve">
+    <value>Block In-Game IRC Messages</value>
+  </data>
+    <data name="Settings_Label_BlockIrcMessagesDescription" xml:space="preserve">
+    <value>When enabled, IRC channel messages will be filtered and not shown in the chat box</value>
+  </data>
+    <data name="Settings_Label_CharacterSelection" xml:space="preserve">
+    <value>Default Selection After Adding Character</value>
+  </data>
+    <data name="Settings_Label_CharacterSelectionDescription" xml:space="preserve">
+    <value>Set the default character selection rule after a new game character is added</value>
+  </data>
+    <data name="Settings_Label_CloseLoginWindow" xml:space="preserve">
+    <value>Auto Close Window After Login</value>
+  </data>
+    <data name="Settings_Label_CloseLoginWindowDescription" xml:space="preserve">
+    <value>Choose whether to automatically close the login window after a NetEase account logs in successfully.</value>
+  </data>
+    <data name="Settings_Label_GameAccountDescription" xml:space="preserve">
+    <value>Nickname, login method, account cache, and other game account settings</value>
+  </data>
+    <data name="Settings_Label_HistoryAccountLogin" xml:space="preserve">
+    <value>History Account Login Method</value>
+  </data>
+    <data name="Settings_Label_HistoryAccountLoginDescription" xml:space="preserve">
+    <value>Choose whether to log in via a popup window when logging into history accounts. If "Use Account Cache" is "Off", "Verification" accounts cannot auto-login.</value>
+  </data>
+    <data name="Settings_Label_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+    <data name="Settings_Label_LanguageDescription" xml:space="preserve">
+    <value>Choose the display language. Changes take effect immediately</value>
+  </data>
+    <data name="Settings_Label_Logout" xml:space="preserve">
+    <value>Sign Out</value>
+  </data>
+    <data name="Settings_Label_LogoutDescription" xml:space="preserve">
+    <value>Sign out of the current Mass account and return to the login screen</value>
+  </data>
+    <data name="Settings_Label_NetworkDescription" xml:space="preserve">
+    <value>Socks5 settings for the game proxy service</value>
+  </data>
+    <data name="Settings_Label_NotificationSound" xml:space="preserve">
+    <value>Notification Sound</value>
+  </data>
+    <data name="Settings_Label_NotificationSoundDescription" xml:space="preserve">
+    <value>Play a sound when a notification appears</value>
+  </data>
+    <data name="Settings_Label_ProxyAddress" xml:space="preserve">
+    <value>Proxy Address</value>
+  </data>
+    <data name="Settings_Label_ProxyAddressDescription" xml:space="preserve">
+    <value>Address of the Socks5 proxy server</value>
+  </data>
+    <data name="Settings_Label_ProxyPassword" xml:space="preserve">
+    <value>Password</value>
+  </data>
+    <data name="Settings_Label_ProxyPasswordDescription" xml:space="preserve">
+    <value>Password for the proxy server</value>
+  </data>
+    <data name="Settings_Label_ProxyPort" xml:space="preserve">
+    <value>Proxy Port</value>
+  </data>
+    <data name="Settings_Label_ProxyPortDescription" xml:space="preserve">
+    <value>Port of the Socks5 proxy server</value>
+  </data>
+    <data name="Settings_Label_ProxyUsername" xml:space="preserve">
+    <value>Username</value>
+  </data>
+    <data name="Settings_Label_ProxyUsernameDescription" xml:space="preserve">
+    <value>Username for the proxy server</value>
+  </data>
+    <data name="Settings_Label_RandomNameTemplate" xml:space="preserve">
+    <value>Random Name Template</value>
+  </data>
+    <data name="Settings_Label_RandomNameTemplateDescription" xml:space="preserve">
+    <value>Set the generation rule for random names used as launcher nicknames or character names</value>
+  </data>
+    <data name="Settings_Label_SelectPage" xml:space="preserve">
+    <value>Auto Navigate After Login</value>
+  </data>
+    <data name="Settings_Label_SelectPageDescription" xml:space="preserve">
+    <value>Choose which page to automatically navigate to after a NetEase account logs in successfully.</value>
+  </data>
+    <data name="Settings_Label_ShadowRepair" xml:space="preserve">
+    <value>Repair Shadow Client</value>
+  </data>
+    <data name="Settings_Label_ShadowRepairDescription" xml:space="preserve">
+    <value>Delete the netease_minecraft_neoforge folder. Game files will be downloaded again on next launch.</value>
+  </data>
+    <data name="Settings_Label_Theme" xml:space="preserve">
+    <value>App Theme</value>
+  </data>
+    <data name="Settings_Label_ThemeDescription" xml:space="preserve">
+    <value>Choose the display theme. Follow system, or manually set light or dark mode</value>
+  </data>
+    <data name="Settings_Label_UseCache" xml:space="preserve">
+    <value>Use Account Cache</value>
+  </data>
+    <data name="Settings_Label_UseCacheDescription" xml:space="preserve">
+    <value>When enabled, caches non-4399 account Cookies on first login for reuse. If "History Account Login Method" is "Direct Login", account cache will always be used.</value>
+  </data>
+    <data name="Settings_Label_UseProxy" xml:space="preserve">
+    <value>Use Socks5 Proxy</value>
+  </data>
+    <data name="Settings_Label_UseProxyAuth" xml:space="preserve">
+    <value>Use Authentication</value>
+  </data>
+    <data name="Settings_Label_UseProxyAuthDescription" xml:space="preserve">
+    <value>Require username and password when connecting to the proxy</value>
+  </data>
+    <data name="Settings_Label_UseProxyDescription" xml:space="preserve">
+    <value>Enable a global Socks5 proxy for game connections</value>
+  </data>
+    <data name="Settings_Message_ShadowRepairMissing" xml:space="preserve">
+    <value>The netease_minecraft_neoforge folder does not exist. No repair is needed.</value>
+  </data>
+    <data name="Settings_Section_Appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+    <data name="Settings_Section_Game" xml:space="preserve">
+    <value>Game</value>
+  </data>
+    <data name="Settings_Section_GameAccount" xml:space="preserve">
+    <value>Game Account</value>
+  </data>
+    <data name="Settings_Section_GameDescription" xml:space="preserve">
+    <value>Game launch, instance navigation, and other game-related settings</value>
+  </data>
+    <data name="Settings_Section_MassAccount" xml:space="preserve">
+    <value>Mass Account</value>
+  </data>
+    <data name="Settings_Section_Network" xml:space="preserve">
+    <value>Network</value>
+  </data>
+    <data name="Settings_Section_Proxy" xml:space="preserve">
+    <value>Socks5 Proxy</value>
+  </data>
+    <data name="Settings_Title" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+    <data name="UpdateMethodDialog_Button_OpenWebsite" xml:space="preserve">
+    <value>Download from Official Drive</value>
+  </data>
+    <data name="UpdateMethodDialog_Button_UseUpdater" xml:space="preserve">
+    <value>Use Built-in Updater</value>
+  </data>
+    <data name="UpdateMethodDialog_Error_StartUpdater" xml:space="preserve">
+    <value>Failed to start updater</value>
+  </data>
+    <data name="UpdateMethodDialog_Label_NewVersion" xml:space="preserve">
+    <value>A new version is available. Please choose how to get the update</value>
+  </data>
+    <data name="UpdateMethodDialog_Label_SecurityWarning" xml:space="preserve">
+    <value>Always download updates from official channels to stay safe</value>
+  </data>
+    <data name="UpdateMethodDialog_Label_UpdaterAvailable" xml:space="preserve">
+    <value>Updater available</value>
+  </data>
+    <data name="UpdateMethodDialog_Label_UpdaterDesc" xml:space="preserve">
+    <value>Automatically download and install updates via the built-in updater</value>
+  </data>
+    <data name="UpdateMethodDialog_Label_UpdaterMissing" xml:space="preserve">
+    <value>Updater not found</value>
+  </data>
+    <data name="UpdateMethodDialog_Label_WebsiteDesc" xml:space="preserve">
+    <value>Open browser to download the full installer from the official website</value>
+  </data>
+    <data name="UpdateMethodDialog_Title" xml:space="preserve">
+    <value>Select Update Method</value>
+  </data>
+    <data name="ValueHelper_Section_Game" xml:space="preserve">
+    <value>Game</value>
+  </data>
+    <data name="ValueHelper_Section_GameDescription" xml:space="preserve">
+    <value>Configure game settings for {0}.</value>
+  </data>
+    <data name="ValueHelper_Section_GameName" xml:space="preserve">
+    <value>{0} Game</value>
+  </data>
+    <data name="ValueHelper_Section_Protocol" xml:space="preserve">
+    <value>Protocol</value>
+  </data>
+    <data name="ValueHelper_Section_ProtocolDescription" xml:space="preserve">
+    <value>Configure protocol settings for {0}, including enable state, parameters, and communication options.</value>
+  </data>
+    <data name="ValueHelper_Section_ProtocolName" xml:space="preserve">
+    <value>{0} Protocol</value>
+  </data>
+</root>

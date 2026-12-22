@@ -1,0 +1,66 @@
+<Page x:Class="Mass.WinUI.Pages.Instance" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="using:CommunityToolkit.WinUI.Controls"
+      xmlns:icons="using:FluentIcons.WinUI" xmlns:vm="using:Mass.WinUI.ViewModels" x:Name="PageRoot">
+    <Page.DataContext>
+        <vm:InstanceViewModel />
+    </Page.DataContext>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Margin="32,32,32,4" Orientation="Horizontal" Spacing="8">
+            <icons:FluentIcon Margin="0,2,0,0" VerticalAlignment="Center" FontSize="28" Icon="DeveloperBoard" />
+            <TextBlock VerticalAlignment="Center" FontFamily="{StaticResource SoraMediumMixYaHei}" FontSize="22">
+                <TextBlock.Text>
+                    <Binding Path="[Instance_Title]" Source="{StaticResource Loc}" />
+                </TextBlock.Text>
+            </TextBlock>
+        </StackPanel>
+        <controls:TokenView Grid.Row="1" Margin="32,4,32,0">
+            <controls:TokenView.SelectedIndex>
+                <Binding Mode="TwoWay" Path="SelectedCategoryIndex" />
+            </controls:TokenView.SelectedIndex>
+            <controls:TokenView.Resources>
+                <Style TargetType="controls:TokenItem">
+                    <Setter Property="FontFamily" Value="{StaticResource SoraMediumMixYaHei}" />
+                </Style>
+            </controls:TokenView.Resources>
+            <controls:TokenView.Items>
+                <controls:TokenItem Content="全部">
+                    <controls:TokenItem.Icon>
+                        <icons:FluentIcon Icon="Grid" />
+                    </controls:TokenItem.Icon>
+                </controls:TokenItem>
+                <controls:TokenItem Content="代理服务">
+                    <controls:TokenItem.Icon>
+                        <icons:FluentIcon Icon="ArrowRouting" />
+                    </controls:TokenItem.Icon>
+                </controls:TokenItem>
+                <controls:TokenItem Content="游戏">
+                    <controls:TokenItem.Icon>
+                        <icons:FluentIcon Icon="Games" />
+                    </controls:TokenItem.Icon>
+                </controls:TokenItem>
+                <controls:TokenItem Content="影子端">
+                    <controls:TokenItem.Icon>
+                        <icons:FluentIcon Icon="InPrivateAccount" />
+                    </controls:TokenItem.Icon>
+                </controls:TokenItem>
+            </controls:TokenView.Items>
+        </controls:TokenView>
+        <Grid Grid.Row="2">
+            <ScrollViewer>
+                <ItemsRepeater Margin="32,8,32,24">
+                    <ItemsRepeater.ItemsSource>
+                        <Binding Mode="OneWay" Path="Instances" />
+                    </ItemsRepeater.ItemsSource>
+                    <ItemsRepeater.Layout>
+                        <StackLayout Orientation="Vertical" Spacing="12" />
+                    </ItemsRepeater.Layout>
+                </ItemsRepeater>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Page>

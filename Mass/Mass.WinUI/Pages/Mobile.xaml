@@ -1,0 +1,191 @@
+<Page x:Class="Mass.WinUI.Pages.Mobile" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:animations="using:CommunityToolkit.WinUI.Animations" xmlns:cwp="using:CommunityToolkit.WinUI.Controls"
+      xmlns:icons="using:FluentIcons.WinUI" NavigationCacheMode="Disabled" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:vm="using:Mass.WinUI.ViewModels" mc:Ignorable="d" d:DataContext="{d:DesignInstance Type=vm:MobileViewModel}">
+    <Page.Resources>
+        <animations:ImplicitAnimationSet x:Key="ShowTransitions">
+            <animations:OffsetAnimation Duration="0:0:0.22" EasingMode="EaseOut" From="12,0,0" To="0" />
+            <animations:OpacityAnimation Duration="0:0:0.18" EasingMode="EaseOut" From="0" To="1" />
+        </animations:ImplicitAnimationSet>
+        <animations:ImplicitAnimationSet x:Key="HideTransitions" />
+    </Page.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Margin="32,32,32,4" Orientation="Horizontal" Spacing="8">
+            <icons:FluentIcon Margin="0,2,0,0" VerticalAlignment="Center" FontSize="28" Icon="Phone" IconSize="Size28" />
+            <TextBlock VerticalAlignment="Center" FontFamily="{StaticResource SoraMediumMixYaHei}" FontSize="22">
+                <TextBlock.Text>
+                    <Binding Path="[Mobile_Title]" Source="{StaticResource Loc}" />
+                </TextBlock.Text>
+            </TextBlock>
+        </StackPanel>
+        <ScrollView x:Name="RootScroller" Grid.Row="1" VerticalContentAlignment="Stretch" CornerRadius="0">
+            <Grid Margin="32,0,32,24">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.Row="0" Grid.Column="0" VerticalAlignment="Top">
+                    <cwp:LayoutTransformControl x:Name="TokenViewLayout" RenderTransformOrigin="0.5,0.5">
+                        <cwp:LayoutTransformControl.Transform>
+                            <ScaleTransform ScaleX="1.07" ScaleY="1.07" />
+                        </cwp:LayoutTransformControl.Transform>
+                        <cwp:LayoutTransformControl.Child>
+                            <cwp:TokenView Margin="0,8,0,8">
+                                <cwp:TokenView.SelectedIndex>
+                                    <Binding Mode="TwoWay" Path="CurrentDisplayPage"
+                                             UpdateSourceTrigger="PropertyChanged" />
+                                </cwp:TokenView.SelectedIndex>
+                                <cwp:TokenView.Resources>
+                                    <Style TargetType="cwp:TokenItem">
+                                        <Setter Property="FontFamily" Value="{StaticResource SoraMediumMixYaHei}" />
+                                    </Style>
+                                </cwp:TokenView.Resources>
+                                <cwp:TokenView.Items>
+                                    <cwp:TokenItem>
+                                        <cwp:TokenItem.Icon>
+                                            <icons:FluentIcon Icon="CloudArrowUp" />
+                                        </cwp:TokenItem.Icon>
+                                        <Binding Path="[Mobile_Filter_NetGames]" Source="{StaticResource Loc}" />
+                                    </cwp:TokenItem>
+                                    <cwp:TokenItem>
+                                        <cwp:TokenItem.Icon>
+                                            <icons:FluentIcon Icon="Phone" />
+                                        </cwp:TokenItem.Icon>
+                                        <Binding Path="[Mobile_Filter_RentalGames]" Source="{StaticResource Loc}" />
+                                    </cwp:TokenItem>
+                                    <cwp:TokenItem IsEnabled="False">
+                                        <cwp:TokenItem.Icon>
+                                            <icons:FluentIcon Icon="Accessibility" />
+                                        </cwp:TokenItem.Icon>
+                                        <Binding Path="[Mobile_Filter_Skins]" Source="{StaticResource Loc}" />
+                                    </cwp:TokenItem>
+                                </cwp:TokenView.Items>
+                            </cwp:TokenView>
+                        </cwp:LayoutTransformControl.Child>
+                    </cwp:LayoutTransformControl>
+                </Border>
+                <StackPanel Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" Orientation="Horizontal"
+                            Spacing="6">
+                    <StackPanel.Visibility>
+                        <Binding Converter="{StaticResource BoolToVisibilityConverter}" Mode="OneWay"
+                                 Path="SearchVisibility" />
+                    </StackPanel.Visibility>
+                    <AutoSuggestBox x:Name="SearchBox" MinWidth="200" VerticalAlignment="Center"
+                                    FontFamily="{StaticResource SoraMediumMixYaHei}" QueryIcon="Find"
+                                    QuerySubmitted="AutoSuggestBoxQuerySubmitted">
+                        <AutoSuggestBox.Text>
+                            <Binding Mode="TwoWay" Path="SearchText" UpdateSourceTrigger="PropertyChanged" />
+                        </AutoSuggestBox.Text>
+                        <AutoSuggestBox.PlaceholderText>
+                            <Binding Path="[Common_Placeholder_Search]" Source="{StaticResource Loc}" />
+                        </AutoSuggestBox.PlaceholderText>
+                    </AutoSuggestBox>
+                    <Button x:Name="RefreshRentalGamesButton" VerticalAlignment="Center">
+                        <Button.Command>
+                            <Binding Path="RefreshRentalGamesCommand" />
+                        </Button.Command>
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <icons:FluentIcon Icon="ArrowCounterclockwise" />
+                            <TextBlock FontFamily="{StaticResource SoraMediumMixYaHei}">
+                                <TextBlock.Text>
+                                    <Binding Path="[Common_Button_Refresh]" Source="{StaticResource Loc}" />
+                                </TextBlock.Text>
+                            </TextBlock>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                <cwp:SwitchPresenter Grid.Row="1" Grid.ColumnSpan="2" TargetType="x:Int32">
+                    <cwp:SwitchPresenter.Value>
+                        <Binding Mode="OneWay" Path="CurrentDisplayPage" />
+                    </cwp:SwitchPresenter.Value>
+                    <cwp:SwitchPresenter.SwitchCases>
+                        <cwp:Case Value="0">
+                            <StackPanel animations:Implicit.HideAnimations="{StaticResource HideTransitions}"
+                                        animations:Implicit.ShowAnimations="{StaticResource ShowTransitions}"
+                                        Spacing="12">
+                                <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="10">
+                                    <Border Width="3" Height="16"
+                                            Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="2" />
+                                    <TextBlock x:Name="bindThelper" VerticalAlignment="Center" FontSize="16"
+                                               FontWeight="SemiBold">
+                                        <TextBlock.Text>
+                                            <Binding Path="[Desktop_Section_NetGames]" Source="{StaticResource Loc}" />
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </StackPanel>
+                                <ItemsRepeater>
+                                    <ItemsRepeater.ItemsSource>
+                                        <Binding Mode="OneWay" Path="NetGames" />
+                                    </ItemsRepeater.ItemsSource>
+                                    <ItemsRepeater.Layout>
+                                        <cwp:WrapLayout HorizontalSpacing="12" VerticalSpacing="12" />
+                                    </ItemsRepeater.Layout>
+                                </ItemsRepeater>
+                                <StackPanel Margin="0,32,0,32" HorizontalAlignment="Center" Opacity="0.7" Spacing="10">
+                                    <StackPanel.Visibility>
+                                        <Binding Converter="{StaticResource CollectionVisibilityConverter}"
+                                                 ConverterParameter="True" Mode="OneWay" Path="NetGames" />
+                                    </StackPanel.Visibility>
+                                    <icons:FluentIcon HorizontalAlignment="Center" FontSize="48"
+                                                      Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                                      Icon="Box" IconSize="Size48" />
+                                    <TextBlock HorizontalAlignment="Center" FontSize="14"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                                        <TextBlock.Text>
+                                            <Binding Path="[Mobile_Label_NoGames]" Source="{StaticResource Loc}" />
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </StackPanel>
+                            </StackPanel>
+                        </cwp:Case>
+                        <cwp:Case Value="1">
+                            <StackPanel animations:Implicit.HideAnimations="{StaticResource HideTransitions}"
+                                        animations:Implicit.ShowAnimations="{StaticResource ShowTransitions}"
+                                        Spacing="12">
+                                <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="10">
+                                    <Border Width="3" Height="16"
+                                            Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="2" />
+                                    <TextBlock VerticalAlignment="Center" FontSize="16" FontWeight="SemiBold">
+                                        <TextBlock.Text>
+                                            <Binding Path="[Desktop_Section_RentalGames]" Source="{StaticResource Loc}" />
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </StackPanel>
+                                <ItemsRepeater>
+                                    <ItemsRepeater.ItemsSource>
+                                        <Binding Mode="OneWay" Path="RentalGames" />
+                                    </ItemsRepeater.ItemsSource>
+                                    <ItemsRepeater.Layout>
+                                        <cwp:WrapLayout HorizontalSpacing="12" VerticalSpacing="12" />
+                                    </ItemsRepeater.Layout>
+                                </ItemsRepeater>
+                                <StackPanel Margin="0,32,0,32" HorizontalAlignment="Center" Opacity="0.7" Spacing="10">
+                                    <StackPanel.Visibility>
+                                        <Binding Converter="{StaticResource CollectionVisibilityConverter}"
+                                                 ConverterParameter="True" Mode="OneWay" Path="RentalGames" />
+                                    </StackPanel.Visibility>
+                                    <icons:FluentIcon HorizontalAlignment="Center" FontSize="48"
+                                                      Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                                      Icon="Box" IconSize="Size48" />
+                                    <TextBlock HorizontalAlignment="Center" FontSize="14"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                                        <TextBlock.Text>
+                                            <Binding Path="[Desktop_Empty_RentalGames]" Source="{StaticResource Loc}" />
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </StackPanel>
+                            </StackPanel>
+                        </cwp:Case>
+                    </cwp:SwitchPresenter.SwitchCases>
+                </cwp:SwitchPresenter>
+            </Grid>
+        </ScrollView>
+    </Grid>
+</Page>

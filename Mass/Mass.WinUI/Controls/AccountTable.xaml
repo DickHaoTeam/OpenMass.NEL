@@ -1,0 +1,253 @@
+<UserControl x:Class="Mass.WinUI.Controls.AccountTable"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:animations="using:CommunityToolkit.WinUI.Animations"
+             xmlns:tv="using:WinUI.TableView" x:Name="Root">
+    <UserControl.Resources>
+        <animations:ImplicitAnimationSet x:Key="SelectionBarShow">
+            <animations:OffsetAnimation Duration="0:0:0.3" EasingMode="EaseOut" From="0,-44,0" To="0,0,0" />
+            <animations:OpacityAnimation Duration="0:0:0.2" EasingMode="EaseOut" From="0" To="1" />
+        </animations:ImplicitAnimationSet>
+        <animations:ImplicitAnimationSet x:Key="SelectionBarHide">
+            <animations:OffsetAnimation Duration="0:0:0.2" EasingMode="EaseIn" From="0,0,0" To="0,-44,0" />
+            <animations:OpacityAnimation Duration="0:0:0.15" EasingMode="EaseIn" From="1" To="0" />
+        </animations:ImplicitAnimationSet>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Border x:Name="SelectionBar" Grid.Row="0" Padding="12,6,12,6"
+                animations:Implicit.HideAnimations="{StaticResource SelectionBarHide}"
+                animations:Implicit.ShowAnimations="{StaticResource SelectionBarShow}"
+                Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultSolidBrush}" BorderThickness="0,0,0,1"
+                Visibility="Collapsed">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="SelectionCountText" VerticalAlignment="Center"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Null}" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                    <Button Style="{StaticResource AccentButtonStyle}">
+                        <Button.Command>
+                            <Binding ElementName="Root" Mode="OneWay" Path="ParentDataContext.ExportAccountsCommand" />
+                        </Button.Command>
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <SymbolIcon Symbol="Download" />
+                            <TextBlock>
+                                <TextBlock.Text>
+                                    <Binding Path="[AccountTable_Button_Export]" Source="{StaticResource Loc}" />
+                                </TextBlock.Text>
+                            </TextBlock>
+                        </StackPanel>
+                    </Button>
+                    <Button Foreground="{ThemeResource SystemControlErrorTextForegroundBrush}"
+                            Style="{StaticResource SubtleButtonStyle}">
+                        <Button.Command>
+                            <Binding ElementName="Root" Mode="OneWay" Path="ParentDataContext.DeleteAccountsCommand" />
+                        </Button.Command>
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <SymbolIcon Symbol="Delete" />
+                            <TextBlock>
+                                <TextBlock.Text>
+                                    <Binding Path="[GameResourceDialog_Tooltip_Delete]" Source="{StaticResource Loc}" />
+                                </TextBlock.Text>
+                            </TextBlock>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="ClearSelectionButton" Style="{StaticResource SubtleButtonStyle}">
+                        <Binding Path="[Common_Button_Cancel]" Source="{StaticResource Loc}" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+        <tv:TableView x:Name="TableViewControl" Grid.Row="1" AutoGenerateColumns="False" BorderThickness="0,0,0,0"
+                      CornerRadius="{ThemeResource OverlayCornerRadius}" GridLinesVisibility="None" IsReadOnly="True"
+                      SelectionMode="Multiple" SelectionUnit="Row" ItemsSource="{x:Bind ItemsSource, Mode=OneWay}">
+            <tv:TableView.Columns>
+                <tv:TableViewTextColumn CanFilter="False" CanResize="True" CanSort="True" Header="User ID"
+                                        MinWidth="120" Width="120">
+                    <tv:TableViewBoundColumn.Binding>
+                        <Binding Path="UserId" />
+                    </tv:TableViewBoundColumn.Binding>
+                    <tv:TableViewTextColumn.HeaderStyle>
+                        <Style TargetType="ContentControl">
+                            <Setter Property="FontFamily" Value="{StaticResource SoraMediumMixYaHei}" />
+                        </Style>
+                    </tv:TableViewTextColumn.HeaderStyle>
+                </tv:TableViewTextColumn>
+                <tv:TableViewTextColumn CanFilter="True" CanSort="False" MinWidth="130" Width="130">
+                    <tv:TableViewBoundColumn.Binding>
+                        <Binding Path="Type" />
+                    </tv:TableViewBoundColumn.Binding>
+                    <tv:TableViewTextColumn.Header>
+                        <Binding Path="[AccountTable_Header_Type]" Source="{StaticResource Loc}" />
+                    </tv:TableViewTextColumn.Header>
+                    <tv:TableViewTextColumn.HeaderStyle>
+                        <Style TargetType="ContentControl">
+                            <Setter Property="FontFamily" Value="{StaticResource SoraMediumMixYaHei}" />
+                        </Style>
+                    </tv:TableViewTextColumn.HeaderStyle>
+                </tv:TableViewTextColumn>
+                <tv:TableViewTextColumn CanFilter="False" CanResize="True" CanSort="True" MinWidth="200" Width="200">
+                    <tv:TableViewBoundColumn.Binding>
+                        <Binding Path="Username" />
+                    </tv:TableViewBoundColumn.Binding>
+                    <tv:TableViewTextColumn.Header>
+                        <Binding Path="[AccountTable_Header_Username]" Source="{StaticResource Loc}" />
+                    </tv:TableViewTextColumn.Header>
+                    <tv:TableViewTextColumn.HeaderStyle>
+                        <Style TargetType="ContentControl">
+                            <Setter Property="FontFamily" Value="{StaticResource SoraMediumMixYaHei}" />
+                        </Style>
+                    </tv:TableViewTextColumn.HeaderStyle>
+                </tv:TableViewTextColumn>
+                <tv:TableViewTextColumn CanFilter="False" CanSort="True" MinWidth="130" Width="130">
+                    <tv:TableViewBoundColumn.Binding>
+                        <Binding Path="LoginType" />
+                    </tv:TableViewBoundColumn.Binding>
+                    <tv:TableViewTextColumn.Header>
+                        <Binding Path="[AccountTable_Header_LoginType]" Source="{StaticResource Loc}" />
+                    </tv:TableViewTextColumn.Header>
+                    <tv:TableViewTextColumn.HeaderStyle>
+                        <Style TargetType="ContentControl">
+                            <Setter Property="FontFamily" Value="{StaticResource SoraMediumMixYaHei}" />
+                        </Style>
+                    </tv:TableViewTextColumn.HeaderStyle>
+                </tv:TableViewTextColumn>
+                <tv:TableViewTemplateColumn CanFilter="False" CanSort="True" MinWidth="80" Width="80">
+                    <tv:TableViewTemplateColumn.Header>
+                        <Binding Path="[AccountTable_Header_Status]" Source="{StaticResource Loc}" />
+                    </tv:TableViewTemplateColumn.Header>
+                    <tv:TableViewTemplateColumn.HeaderStyle>
+                        <Style TargetType="ContentControl">
+                            <Setter Property="FontFamily" Value="{StaticResource SoraMediumMixYaHei}" />
+                        </Style>
+                    </tv:TableViewTemplateColumn.HeaderStyle>
+                    <tv:TableViewTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Grid Margin="12,0,0,0">
+                                <TextBlock Foreground="{ThemeResource SystemFillColorSuccessBrush}">
+                                    <TextBlock.Text>
+                                        <Binding Path="State" />
+                                    </TextBlock.Text>
+                                    <TextBlock.Visibility>
+                                        <Binding Converter="{StaticResource BoolToVisibilityConverter}" Mode="OneWay"
+                                                 Path="IsOnline" />
+                                    </TextBlock.Visibility>
+                                </TextBlock>
+                                <TextBlock Foreground="{ThemeResource SystemControlDisabledBaseMediumLowBrush}">
+                                    <TextBlock.Text>
+                                        <Binding Path="State" />
+                                    </TextBlock.Text>
+                                    <TextBlock.Visibility>
+                                        <Binding Converter="{StaticResource BoolToVisibilityConverter}"
+                                                 ConverterParameter="True" Mode="OneWay" Path="IsOnline" />
+                                    </TextBlock.Visibility>
+                                </TextBlock>
+                            </Grid>
+                        </DataTemplate>
+                    </tv:TableViewTemplateColumn.CellTemplate>
+                </tv:TableViewTemplateColumn>
+                <tv:TableViewTextColumn CanFilter="False" CanResize="True" CanSort="True" MinWidth="170" Width="170">
+                    <tv:TableViewBoundColumn.Binding>
+                        <Binding Path="CreateAt" />
+                    </tv:TableViewBoundColumn.Binding>
+                    <tv:TableViewTextColumn.Header>
+                        <Binding Path="[AccountTable_Header_CreateTime]" Source="{StaticResource Loc}" />
+                    </tv:TableViewTextColumn.Header>
+                    <tv:TableViewTextColumn.HeaderStyle>
+                        <Style TargetType="ContentControl">
+                            <Setter Property="FontFamily" Value="{StaticResource SoraMediumMixYaHei}" />
+                        </Style>
+                    </tv:TableViewTextColumn.HeaderStyle>
+                </tv:TableViewTextColumn>
+                <tv:TableViewTextColumn CanFilter="False" CanResize="True" CanSort="True" MinWidth="170" Width="170">
+                    <tv:TableViewBoundColumn.Binding>
+                        <Binding Path="LoginAt" />
+                    </tv:TableViewBoundColumn.Binding>
+                    <tv:TableViewTextColumn.Header>
+                        <Binding Path="[AccountTable_Header_LastLogin]" Source="{StaticResource Loc}" />
+                    </tv:TableViewTextColumn.Header>
+                    <tv:TableViewTextColumn.HeaderStyle>
+                        <Style TargetType="ContentControl">
+                            <Setter Property="FontFamily" Value="{StaticResource SoraMediumMixYaHei}" />
+                        </Style>
+                    </tv:TableViewTextColumn.HeaderStyle>
+                </tv:TableViewTextColumn>
+                <tv:TableViewTextColumn CanFilter="False" CanSort="False" MinWidth="100" Width="100">
+                    <tv:TableViewBoundColumn.Binding>
+                        <Binding Path="Notes" />
+                    </tv:TableViewBoundColumn.Binding>
+                    <tv:TableViewTextColumn.Header>
+                        <Binding Path="[AccountTable_Header_Notes]" Source="{StaticResource Loc}" />
+                    </tv:TableViewTextColumn.Header>
+                    <tv:TableViewTextColumn.HeaderStyle>
+                        <Style TargetType="ContentControl">
+                            <Setter Property="FontFamily" Value="{StaticResource SoraMediumMixYaHei}" />
+                        </Style>
+                    </tv:TableViewTextColumn.HeaderStyle>
+                </tv:TableViewTextColumn>
+                <tv:TableViewTemplateColumn MinWidth="200" Width="200">
+                    <tv:TableViewTemplateColumn.Header>
+                        <Binding Path="[AccountTable_Header_Operations]" Source="{StaticResource Loc}" />
+                    </tv:TableViewTemplateColumn.Header>
+                    <tv:TableViewTemplateColumn.HeaderStyle>
+                        <Style TargetType="ContentControl">
+                            <Setter Property="FontFamily" Value="{StaticResource SoraMediumMixYaHei}" />
+                        </Style>
+                    </tv:TableViewTemplateColumn.HeaderStyle>
+                    <tv:TableViewTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="0,0,0,0" Orientation="Horizontal" Spacing="8">
+                                <Button Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                                        Style="{StaticResource SubtleButtonStyle}" Tapped="OnActionButtonTapped">
+                                    <Button.IsEnabled>
+                                        <Binding Path="CanLogin" />
+                                    </Button.IsEnabled>
+                                    <Button.Command>
+                                        <Binding ElementName="Root" Mode="OneWay"
+                                                 Path="ParentDataContext.LoginHistoryAccountCommand" />
+                                    </Button.Command>
+                                    <Button.CommandParameter>
+                                        <Binding Mode="OneWay" />
+                                    </Button.CommandParameter>
+                                    <Binding Path="LoginText" />
+                                </Button>
+                                <Button Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"
+                                        Style="{StaticResource SubtleButtonStyle}" Tapped="OnActionButtonTapped">
+                                    <Button.Command>
+                                        <Binding ElementName="Root" Mode="OneWay"
+                                                 Path="ParentDataContext.EditAccountCommand" />
+                                    </Button.Command>
+                                    <Button.CommandParameter>
+                                        <Binding Mode="OneWay" />
+                                    </Button.CommandParameter>
+                                    <Binding Path="[AccountTable_Button_Edit]" Source="{StaticResource Loc}" />
+                                </Button>
+                                <Button Foreground="{ThemeResource SystemControlErrorTextForegroundBrush}"
+                                        Style="{StaticResource SubtleButtonStyle}" Tapped="OnActionButtonTapped">
+                                    <Button.IsEnabled>
+                                        <Binding Path="IsOnline" />
+                                    </Button.IsEnabled>
+                                    <Button.Command>
+                                        <Binding ElementName="Root" Mode="OneWay"
+                                                 Path="ParentDataContext.LogoutAccountCommand" />
+                                    </Button.Command>
+                                    <Button.CommandParameter>
+                                        <Binding Mode="OneWay" />
+                                    </Button.CommandParameter>
+                                    <Binding Path="[AccountTable_Button_Logout]" Source="{StaticResource Loc}" />
+                                </Button>
+                            </StackPanel>
+                        </DataTemplate>
+                    </tv:TableViewTemplateColumn.CellTemplate>
+                </tv:TableViewTemplateColumn>
+            </tv:TableView.Columns>
+        </tv:TableView>
+    </Grid>
+</UserControl>

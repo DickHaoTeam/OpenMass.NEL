@@ -1,0 +1,77 @@
+using DotNetty.Buffers;
+using Mass.Game.Proxy.Enums;
+using Mass.Game.Proxy.Minecraft;
+using Mass.Game.Proxy.Network;
+using Mass.Game.Proxy.Network.Interface;
+using Mass.Game.Proxy.Network.Packet;
+
+namespace Mass.Game.Proxy.Packets.Play;
+
+[PacketVersion(EnumProtocolVersion.V1181, 41)]
+[PacketVersion(EnumProtocolVersion.V1201, 43)]
+[PacketVersion(EnumProtocolVersion.V1710, 21)]
+[PacketVersion(EnumProtocolVersion.V189, 21)]
+[Packet(EnumConnectionState.Play, EnumPacketDirection.Clientbound)]
+[PacketVersion(EnumProtocolVersion.V1122, 38)]
+[PacketVersion(EnumProtocolVersion.V1206, 46)]
+[PacketVersion(EnumProtocolVersion.V1211, 46)]
+public class ClientboundEntityPositionPacket(EnumProtocolVersion version)
+    : IPacket, IBufferCodec, IBufferSerializable, IBufferDeserializable
+{
+    public int EntityId { get; set; }
+
+    public short DeltaX { get; set; }
+
+    public short DeltaY { get; set; }
+
+    public short DeltaZ { get; set; }
+
+    public bool OnGround { get; set; }
+
+    public void Read(IByteBuffer buffer)
+    {
+        if (version > EnumProtocolVersion.V1710)
+            EntityId = buffer.ReadVarInt();
+        else
+            EntityId = buffer.ReadInt();
+        if (version <= EnumProtocolVersion.V189)
+        {
+            DeltaX = buffer.ReadByte();
+            DeltaY = buffer.ReadByte();
+            DeltaZ = buffer.ReadByte();
+        }
+        else
+        {
+            DeltaX = buffer.ReadShort();
+            DeltaY = buffer.ReadShort();
+            DeltaZ = buffer.ReadShort();
+        }
+
+        if (version > EnumProtocolVersion.V1710) OnGround = buffer.ReadBoolean();
+    }
+
+    public void Write(IByteBuffer buffer)
+    {
+        if (version > EnumProtocolVersion.V1710)
+            buffer.WriteVarInt(EntityId);
+        else
+            buffer.WriteInt(EntityId);
+        if (version <= EnumProtocolVersion.V189)
+        {
+            buffer.WriteByte(DeltaX);
+            buffer.WriteByte(DeltaY);
+            buffer.WriteByte(DeltaZ);
+        }
+        else
+        {
+            buffer.WriteShort(DeltaX);
+            buffer.WriteShort(DeltaY);
+            buffer.WriteShort(DeltaZ);
+        }
+
+        if (version > EnumProtocolVersion.V1710) buffer.WriteBoolean(OnGround);
+    }
+
+    public bool Handle(Connection connection)
+        => false;
+}

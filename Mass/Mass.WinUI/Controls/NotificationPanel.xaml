@@ -1,0 +1,5 @@
+<UserControl x:Class="Mass.WinUI.Controls.NotificationPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" FontFamily="{StaticResource SoraMediumMixYaHei}">
+    <StackPanel x:Name="ItemsPanel" MinWidth="320" MaxWidth="420" Spacing="8" />
+</UserControl>

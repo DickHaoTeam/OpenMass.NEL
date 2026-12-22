@@ -1,0 +1,552 @@
+<Page x:Class="Mass.WinUI.Pages.Settings" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="using:CommunityToolkit.WinUI.Controls"
+      xmlns:icons="using:FluentIcons.WinUI" FontFamily="{StaticResource SoraMediumMixYaHei}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Margin="32,32,32,4" Orientation="Horizontal" Spacing="8">
+            <icons:FluentIcon Margin="0,2,0,0" VerticalAlignment="Center" FontSize="28" Icon="Settings"
+                              IconSize="Size28" />
+            <TextBlock VerticalAlignment="Center" FontFamily="{StaticResource SoraMediumMixYaHei}" FontSize="22">
+                <TextBlock.Text>
+                    <Binding Path="[Settings_Title]" Source="{StaticResource Loc}" />
+                </TextBlock.Text>
+            </TextBlock>
+        </StackPanel>
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Margin="32,8,32,24" Orientation="Vertical" Spacing="8">
+                <controls:SettingsExpander IsExpanded="True">
+                    <controls:SettingsExpander.Header>
+                        <Binding Path="[Settings_Section_MassAccount]" Source="{StaticResource Loc}" />
+                    </controls:SettingsExpander.Header>
+                    <controls:SettingsExpander.Description>
+                        <Binding Path="[Settings_Label_AccountDescription]" Source="{StaticResource Loc}" />
+                    </controls:SettingsExpander.Description>
+                    <controls:SettingsExpander.HeaderIcon>
+                        <icons:FluentIcon Icon="PersonKey" IconSize="Size24">
+                            <icons:FluentIcon.RenderTransform>
+                                <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                            </icons:FluentIcon.RenderTransform>
+                        </icons:FluentIcon>
+                    </controls:SettingsExpander.HeaderIcon>
+                    <controls:SettingsExpander.Items>
+                        <controls:SettingsCard>
+                            <controls:SettingsCard.Header>
+                                <Binding Path="[Settings_Label_AutoLogin]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Header>
+                            <controls:SettingsCard.Description>
+                                <Binding Path="[Settings_Label_AutoLoginDescription]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Description>
+                            <controls:SettingsCard.HeaderIcon>
+                                <icons:FluentIcon Icon="PersonArrowRight" IconSize="Size24">
+                                    <icons:FluentIcon.RenderTransform>
+                                        <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                                    </icons:FluentIcon.RenderTransform>
+                                </icons:FluentIcon>
+                            </controls:SettingsCard.HeaderIcon>
+                            <ToggleSwitch x:Name="AutoLogin" />
+                        </controls:SettingsCard>
+                        <controls:SettingsCard>
+                            <controls:SettingsCard.Header>
+                                <Binding Path="[Settings_Label_Logout]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Header>
+                            <controls:SettingsCard.Description>
+                                <Binding Path="[Settings_Label_LogoutDescription]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Description>
+                            <controls:SettingsCard.HeaderIcon>
+                                <icons:FluentIcon Icon="ArrowExit" IconSize="Size24">
+                                    <icons:FluentIcon.RenderTransform>
+                                        <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                                    </icons:FluentIcon.RenderTransform>
+                                </icons:FluentIcon>
+                            </controls:SettingsCard.HeaderIcon>
+                            <Button Click="LogoutButton_Click">
+                                <Binding Path="[Settings_Button_Logout]" Source="{StaticResource Loc}" />
+                            </Button>
+                        </controls:SettingsCard>
+                    </controls:SettingsExpander.Items>
+                </controls:SettingsExpander>
+                <controls:SettingsExpander IsExpanded="True">
+                    <controls:SettingsExpander.Header>
+                        <Binding Path="[Settings_Section_Game]" Source="{StaticResource Loc}" />
+                    </controls:SettingsExpander.Header>
+                    <controls:SettingsExpander.Description>
+                        <Binding Path="[Settings_Section_GameDescription]" Source="{StaticResource Loc}" />
+                    </controls:SettingsExpander.Description>
+                    <controls:SettingsExpander.HeaderIcon>
+                        <icons:FluentIcon Icon="Games" IconSize="Size24">
+                            <icons:FluentIcon.RenderTransform>
+                                <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                            </icons:FluentIcon.RenderTransform>
+                        </icons:FluentIcon>
+                    </controls:SettingsExpander.HeaderIcon>
+                    <controls:SettingsExpander.Items>
+                        <controls:SettingsCard>
+                            <controls:SettingsCard.Header>
+                                <Binding Path="[Settings_Label_AutoNavInstance]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Header>
+                            <controls:SettingsCard.Description>
+                                <Binding Path="[Settings_Label_AutoNavInstanceDescription]"
+                                         Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Description>
+                            <controls:SettingsCard.HeaderIcon>
+                                <icons:FluentIcon Icon="ArrowCircleUpRight" IconSize="Size24">
+                                    <icons:FluentIcon.RenderTransform>
+                                        <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                                    </icons:FluentIcon.RenderTransform>
+                                </icons:FluentIcon>
+                            </controls:SettingsCard.HeaderIcon>
+                            <ComboBox x:Name="AutoNavigateToInstanceAfterLaunch" MinWidth="150">
+                                <ComboBoxItem>
+                                    <Binding Path="[Settings_ComboBox_NavNever]" Source="{StaticResource Loc}" />
+                                </ComboBoxItem>
+                                <ComboBoxItem>
+                                    <Binding Path="[Settings_ComboBox_NavAfterProxy]" Source="{StaticResource Loc}" />
+                                </ComboBoxItem>
+                                <ComboBoxItem>
+                                    <Binding Path="[Settings_ComboBox_NavAfterGame]" Source="{StaticResource Loc}" />
+                                </ComboBoxItem>
+                                <ComboBoxItem>
+                                    <Binding Path="[Settings_ComboBox_NavAlways]" Source="{StaticResource Loc}" />
+                                </ComboBoxItem>
+                            </ComboBox>
+                        </controls:SettingsCard>
+                        <controls:SettingsCard>
+                            <controls:SettingsCard.Header>
+                                <Binding Path="[Settings_Label_BlockIrcMessages]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Header>
+                            <controls:SettingsCard.Description>
+                                <Binding Path="[Settings_Label_BlockIrcMessagesDescription]"
+                                         Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Description>
+                            <controls:SettingsCard.HeaderIcon>
+                                <icons:FluentIcon Icon="ChatDismiss" IconSize="Size24">
+                                    <icons:FluentIcon.RenderTransform>
+                                        <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                                    </icons:FluentIcon.RenderTransform>
+                                </icons:FluentIcon>
+                            </controls:SettingsCard.HeaderIcon>
+                            <ToggleSwitch x:Name="BlockIrcMessages" />
+                        </controls:SettingsCard>
+                        <controls:SettingsCard>
+                            <controls:SettingsCard.Header>
+                                <Binding Path="[Settings_Label_ShadowRepair]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Header>
+                            <controls:SettingsCard.Description>
+                                <Binding Path="[Settings_Label_ShadowRepairDescription]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Description>
+                            <controls:SettingsCard.HeaderIcon>
+                                <icons:FluentIcon Icon="ArrowSync" IconSize="Size24">
+                                    <icons:FluentIcon.RenderTransform>
+                                        <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                                    </icons:FluentIcon.RenderTransform>
+                                </icons:FluentIcon>
+                            </controls:SettingsCard.HeaderIcon>
+                            <Button Click="RepairShadowGameButton_Click">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <icons:FluentIcon Icon="ArrowSync" IconSize="Size16" />
+                                    <TextBlock>
+                                        <TextBlock.Text>
+                                            <Binding Path="[Settings_Button_ShadowRepair]"
+                                                     Source="{StaticResource Loc}" />
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Button>
+                        </controls:SettingsCard>
+                    </controls:SettingsExpander.Items>
+                </controls:SettingsExpander>
+                <controls:SettingsExpander IsExpanded="True">
+                    <controls:SettingsExpander.Header>
+                        <Binding Path="[Settings_Section_Appearance]" Source="{StaticResource Loc}" />
+                    </controls:SettingsExpander.Header>
+                    <controls:SettingsExpander.Description>
+                        <Binding Path="[Settings_Label_AppearanceDescription]" Source="{StaticResource Loc}" />
+                    </controls:SettingsExpander.Description>
+                    <controls:SettingsExpander.HeaderIcon>
+                        <icons:FluentIcon Icon="PaintBrush" IconSize="Size24">
+                            <icons:FluentIcon.RenderTransform>
+                                <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                            </icons:FluentIcon.RenderTransform>
+                        </icons:FluentIcon>
+                    </controls:SettingsExpander.HeaderIcon>
+                    <controls:SettingsExpander.Items>
+                        <controls:SettingsCard>
+                            <controls:SettingsCard.Header>
+                                <Binding Path="[Settings_Label_Language]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Header>
+                            <controls:SettingsCard.Description>
+                                <Binding Path="[Settings_Label_LanguageDescription]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Description>
+                            <controls:SettingsCard.HeaderIcon>
+                                <icons:FluentIcon Icon="LocalLanguage" IconSize="Size24">
+                                    <icons:FluentIcon.RenderTransform>
+                                        <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                                    </icons:FluentIcon.RenderTransform>
+                                </icons:FluentIcon>
+                            </controls:SettingsCard.HeaderIcon>
+                            <ComboBox x:Name="LanguageComboBox" MinWidth="150">
+                                <ComboBoxItem>
+                                    <Binding Path="[Settings_ComboBox_LanguageZhCN]" Source="{StaticResource Loc}" />
+                                </ComboBoxItem>
+                                <ComboBoxItem Content="English" />
+                            </ComboBox>
+                        </controls:SettingsCard>
+                        <controls:SettingsCard>
+                            <controls:SettingsCard.Header>
+                                <Binding Path="[Settings_Label_Theme]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Header>
+                            <controls:SettingsCard.Description>
+                                <Binding Path="[Settings_Label_ThemeDescription]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Description>
+                            <controls:SettingsCard.HeaderIcon>
+                                <icons:FluentIcon Icon="DarkTheme" IconSize="Size24">
+                                    <icons:FluentIcon.RenderTransform>
+                                        <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                                    </icons:FluentIcon.RenderTransform>
+                                </icons:FluentIcon>
+                            </controls:SettingsCard.HeaderIcon>
+                            <ComboBox x:Name="Theme" MinWidth="150">
+                                <ComboBoxItem>
+                                    <Binding Path="[Settings_ComboBox_ThemeSystem]" Source="{StaticResource Loc}" />
+                                </ComboBoxItem>
+                                <ComboBoxItem>
+                                    <Binding Path="[Settings_ComboBox_ThemeLight]" Source="{StaticResource Loc}" />
+                                </ComboBoxItem>
+                                <ComboBoxItem>
+                                    <Binding Path="[Settings_ComboBox_ThemeDark]" Source="{StaticResource Loc}" />
+                                </ComboBoxItem>
+                            </ComboBox>
+                        </controls:SettingsCard>
+                        <controls:SettingsCard>
+                            <controls:SettingsCard.Header>
+                                <Binding Path="[Settings_Label_Backdrop]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Header>
+                            <controls:SettingsCard.Description>
+                                <Binding Path="[Settings_Label_BackdropDescription]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Description>
+                            <controls:SettingsCard.HeaderIcon>
+                                <icons:FluentIcon Icon="PositionBackward" IconSize="Size24">
+                                    <icons:FluentIcon.RenderTransform>
+                                        <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                                    </icons:FluentIcon.RenderTransform>
+                                </icons:FluentIcon>
+                            </controls:SettingsCard.HeaderIcon>
+                            <ComboBox x:Name="Backdrop" MinWidth="150">
+                                <ComboBoxItem>
+                                    <Binding Path="[Settings_ComboBox_BackdropMica]" Source="{StaticResource Loc}" />
+                                </ComboBoxItem>
+                                <ComboBoxItem>
+                                    <Binding Path="[Settings_ComboBox_BackdropAcrylic]" Source="{StaticResource Loc}" />
+                                </ComboBoxItem>
+                            </ComboBox>
+                        </controls:SettingsCard>
+                        <controls:SettingsCard>
+                            <controls:SettingsCard.Header>
+                                <Binding Path="[Settings_Label_NotificationSound]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Header>
+                            <controls:SettingsCard.Description>
+                                <Binding Path="[Settings_Label_NotificationSoundDescription]"
+                                         Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Description>
+                            <controls:SettingsCard.HeaderIcon>
+                                <icons:FluentIcon Icon="Speaker2" IconSize="Size24">
+                                    <icons:FluentIcon.RenderTransform>
+                                        <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                                    </icons:FluentIcon.RenderTransform>
+                                </icons:FluentIcon>
+                            </controls:SettingsCard.HeaderIcon>
+                            <ToggleSwitch x:Name="NotificationSound" />
+                        </controls:SettingsCard>
+                    </controls:SettingsExpander.Items>
+                </controls:SettingsExpander>
+                <controls:SettingsExpander IsExpanded="True">
+                    <controls:SettingsExpander.Header>
+                        <Binding Path="[Settings_Section_GameAccount]" Source="{StaticResource Loc}" />
+                    </controls:SettingsExpander.Header>
+                    <controls:SettingsExpander.Description>
+                        <Binding Path="[Settings_Label_GameAccountDescription]" Source="{StaticResource Loc}" />
+                    </controls:SettingsExpander.Description>
+                    <controls:SettingsExpander.HeaderIcon>
+                        <icons:FluentIcon Icon="Person" IconSize="Size24">
+                            <icons:FluentIcon.RenderTransform>
+                                <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                            </icons:FluentIcon.RenderTransform>
+                        </icons:FluentIcon>
+                    </controls:SettingsExpander.HeaderIcon>
+                    <controls:SettingsExpander.Items>
+                        <controls:SettingsCard>
+                            <controls:SettingsCard.Header>
+                                <Binding Path="[Settings_Label_AutoRandomNickname]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Header>
+                            <controls:SettingsCard.Description>
+                                <Binding Path="[Settings_Label_AutoRandomNicknameDescription]"
+                                         Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Description>
+                            <controls:SettingsCard.HeaderIcon>
+                                <icons:FluentIcon Icon="SlideTextPerson" IconSize="Size24">
+                                    <icons:FluentIcon.RenderTransform>
+                                        <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                                    </icons:FluentIcon.RenderTransform>
+                                </icons:FluentIcon>
+                            </controls:SettingsCard.HeaderIcon>
+                            <ToggleSwitch x:Name="SetRandomNickname" />
+                        </controls:SettingsCard>
+                        <controls:SettingsCard>
+                            <controls:SettingsCard.Header>
+                                <Binding Path="[Settings_Label_RandomNameTemplate]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Header>
+                            <controls:SettingsCard.Description>
+                                <Binding Path="[Settings_Label_RandomNameTemplateDescription]"
+                                         Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Description>
+                            <controls:SettingsCard.HeaderIcon>
+                                <icons:FluentIcon Icon="SlideTextSparkle" IconSize="Size24">
+                                    <icons:FluentIcon.RenderTransform>
+                                        <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                                    </icons:FluentIcon.RenderTransform>
+                                </icons:FluentIcon>
+                            </controls:SettingsCard.HeaderIcon>
+                            <ComboBox x:Name="RandomNameType" MinWidth="150">
+                                <ComboBoxItem>
+                                    <Binding Path="[Settings_ComboBox_NameEnglish]" Source="{StaticResource Loc}" />
+                                </ComboBoxItem>
+                                <ComboBoxItem>
+                                    <Binding Path="[Settings_ComboBox_NameChinese]" Source="{StaticResource Loc}" />
+                                </ComboBoxItem>
+                            </ComboBox>
+                        </controls:SettingsCard>
+                        <controls:SettingsCard>
+                            <controls:SettingsCard.Header>
+                                <Binding Path="[Settings_Label_CharacterSelection]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Header>
+                            <controls:SettingsCard.Description>
+                                <Binding Path="[Settings_Label_CharacterSelectionDescription]"
+                                         Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Description>
+                            <controls:SettingsCard.HeaderIcon>
+                                <icons:FluentIcon Icon="WindowAd" IconSize="Size24">
+                                    <icons:FluentIcon.RenderTransform>
+                                        <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                                    </icons:FluentIcon.RenderTransform>
+                                </icons:FluentIcon>
+                            </controls:SettingsCard.HeaderIcon>
+                            <ComboBox x:Name="CharacterSelectMode" MinWidth="150">
+                                <ComboBoxItem>
+                                    <Binding Path="[Settings_ComboBox_CharacterAutoSelect]"
+                                             Source="{StaticResource Loc}" />
+                                </ComboBoxItem>
+                                <ComboBoxItem>
+                                    <Binding Path="[Settings_ComboBox_CharacterKeepLast]" Source="{StaticResource Loc}" />
+                                </ComboBoxItem>
+                            </ComboBox>
+                        </controls:SettingsCard>
+                        <controls:SettingsCard>
+                            <controls:SettingsCard.Header>
+                                <Binding Path="[Settings_Label_HistoryAccountLogin]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Header>
+                            <controls:SettingsCard.Description>
+                                <Binding Path="[Settings_Label_HistoryAccountLoginDescription]"
+                                         Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Description>
+                            <controls:SettingsCard.HeaderIcon>
+                                <icons:FluentIcon Icon="WindowArrowUp" IconSize="Size24">
+                                    <icons:FluentIcon.RenderTransform>
+                                        <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                                    </icons:FluentIcon.RenderTransform>
+                                </icons:FluentIcon>
+                            </controls:SettingsCard.HeaderIcon>
+                            <ComboBox x:Name="LoginType" MinWidth="150">
+                                <ComboBoxItem>
+                                    <Binding Path="[Settings_ComboBox_LoginDirect]" Source="{StaticResource Loc}" />
+                                </ComboBoxItem>
+                                <ComboBoxItem>
+                                    <Binding Path="[Settings_ComboBox_LoginPopupAuto]" Source="{StaticResource Loc}" />
+                                </ComboBoxItem>
+                                <ComboBoxItem>
+                                    <Binding Path="[Settings_ComboBox_LoginPopupManual]" Source="{StaticResource Loc}" />
+                                </ComboBoxItem>
+                            </ComboBox>
+                        </controls:SettingsCard>
+                        <controls:SettingsCard>
+                            <controls:SettingsCard.Header>
+                                <Binding Path="[Settings_Label_CloseLoginWindow]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Header>
+                            <controls:SettingsCard.Description>
+                                <Binding Path="[Settings_Label_CloseLoginWindowDescription]"
+                                         Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Description>
+                            <controls:SettingsCard.HeaderIcon>
+                                <icons:FluentIcon Icon="WindowBrush" IconSize="Size24">
+                                    <icons:FluentIcon.RenderTransform>
+                                        <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                                    </icons:FluentIcon.RenderTransform>
+                                </icons:FluentIcon>
+                            </controls:SettingsCard.HeaderIcon>
+                            <ComboBox x:Name="CloseLoginWindow" MinWidth="150">
+                                <ComboBoxItem>
+                                    <Binding Path="[Settings_ComboBox_CloseNever]" Source="{StaticResource Loc}" />
+                                </ComboBoxItem>
+                                <ComboBoxItem>
+                                    <Binding Path="[Settings_ComboBox_CloseFirstLogin]" Source="{StaticResource Loc}" />
+                                </ComboBoxItem>
+                                <ComboBoxItem>
+                                    <Binding Path="[Settings_ComboBox_CloseHistoryLogin]" Source="{StaticResource Loc}" />
+                                </ComboBoxItem>
+                                <ComboBoxItem>
+                                    <Binding Path="[Settings_ComboBox_CloseAlways]" Source="{StaticResource Loc}" />
+                                </ComboBoxItem>
+                            </ComboBox>
+                        </controls:SettingsCard>
+                        <controls:SettingsCard>
+                            <controls:SettingsCard.Header>
+                                <Binding Path="[Settings_Label_SelectPage]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Header>
+                            <controls:SettingsCard.Description>
+                                <Binding Path="[Settings_Label_SelectPageDescription]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Description>
+                            <controls:SettingsCard.HeaderIcon>
+                                <icons:FluentIcon Icon="ArrowCircleRight" IconSize="Size24">
+                                    <icons:FluentIcon.RenderTransform>
+                                        <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                                    </icons:FluentIcon.RenderTransform>
+                                </icons:FluentIcon>
+                            </controls:SettingsCard.HeaderIcon>
+                            <ComboBox x:Name="SelectPage" MinWidth="150">
+                                <ComboBoxItem>
+                                    <Binding Path="[Settings_ComboBox_SelectNever]" Source="{StaticResource Loc}" />
+                                </ComboBoxItem>
+                                <ComboBoxItem>
+                                    <Binding Path="[Settings_ComboBox_SelectDesktop]" Source="{StaticResource Loc}" />
+                                </ComboBoxItem>
+                                <ComboBoxItem>
+                                    <Binding Path="[Settings_ComboBox_SelectMobile]" Source="{StaticResource Loc}" />
+                                </ComboBoxItem>
+                            </ComboBox>
+                        </controls:SettingsCard>
+                        <controls:SettingsCard>
+                            <controls:SettingsCard.Header>
+                                <Binding Path="[Settings_Label_UseCache]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Header>
+                            <controls:SettingsCard.Description>
+                                <Binding Path="[Settings_Label_UseCacheDescription]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Description>
+                            <controls:SettingsCard.HeaderIcon>
+                                <icons:FluentIcon Icon="InPrivateAccount" IconSize="Size24">
+                                    <icons:FluentIcon.RenderTransform>
+                                        <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                                    </icons:FluentIcon.RenderTransform>
+                                </icons:FluentIcon>
+                            </controls:SettingsCard.HeaderIcon>
+                            <ToggleSwitch x:Name="UseCachedCredentials" />
+                        </controls:SettingsCard>
+                    </controls:SettingsExpander.Items>
+                </controls:SettingsExpander>
+                <controls:SettingsExpander IsExpanded="True">
+                    <controls:SettingsExpander.Header>
+                        <Binding Path="[Settings_Section_Proxy]" Source="{StaticResource Loc}" />
+                    </controls:SettingsExpander.Header>
+                    <controls:SettingsExpander.Description>
+                        <Binding Path="[Settings_Label_NetworkDescription]" Source="{StaticResource Loc}" />
+                    </controls:SettingsExpander.Description>
+                    <controls:SettingsExpander.HeaderIcon>
+                        <icons:FluentIcon Icon="PlugConnected" IconSize="Size24">
+                            <icons:FluentIcon.RenderTransform>
+                                <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                            </icons:FluentIcon.RenderTransform>
+                        </icons:FluentIcon>
+                    </controls:SettingsExpander.HeaderIcon>
+                    <controls:SettingsExpander.Items>
+                        <controls:SettingsCard IsEnabled="{x:Bind UseGlobalProxy.IsOn, Mode=OneWay}">
+                            <controls:SettingsCard.Header>
+                                <Binding Path="[Settings_Label_ProxyAddress]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Header>
+                            <controls:SettingsCard.Description>
+                                <Binding Path="[Settings_Label_ProxyAddressDescription]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Description>
+                            <controls:SettingsCard.HeaderIcon>
+                                <icons:FluentIcon Icon="Server" IconSize="Size24">
+                                    <icons:FluentIcon.RenderTransform>
+                                        <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                                    </icons:FluentIcon.RenderTransform>
+                                </icons:FluentIcon>
+                            </controls:SettingsCard.HeaderIcon>
+                            <TextBox x:Name="ProxyAddress" MinWidth="200" PlaceholderText="127.0.0.1" />
+                        </controls:SettingsCard>
+                        <controls:SettingsCard IsEnabled="{x:Bind UseGlobalProxy.IsOn, Mode=OneWay}">
+                            <controls:SettingsCard.Header>
+                                <Binding Path="[Settings_Label_ProxyPort]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Header>
+                            <controls:SettingsCard.Description>
+                                <Binding Path="[Settings_Label_ProxyPortDescription]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Description>
+                            <controls:SettingsCard.HeaderIcon>
+                                <icons:FluentIcon Icon="PortHdmi" IconSize="Size24">
+                                    <icons:FluentIcon.RenderTransform>
+                                        <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                                    </icons:FluentIcon.RenderTransform>
+                                </icons:FluentIcon>
+                            </controls:SettingsCard.HeaderIcon>
+                            <NumberBox x:Name="ProxyPort" MinWidth="120" Maximum="65535" Minimum="1"
+                                       PlaceholderText="1080" SpinButtonPlacementMode="Hidden"
+                                       ValidationMode="InvalidInputOverwritten" />
+                        </controls:SettingsCard>
+                        <controls:SettingsCard IsEnabled="{x:Bind UseGlobalProxy.IsOn, Mode=OneWay}">
+                            <controls:SettingsCard.Header>
+                                <Binding Path="[Settings_Label_UseProxyAuth]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Header>
+                            <controls:SettingsCard.Description>
+                                <Binding Path="[Settings_Label_UseProxyAuthDescription]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Description>
+                            <controls:SettingsCard.HeaderIcon>
+                                <icons:FluentIcon Icon="LockClosed" IconSize="Size24">
+                                    <icons:FluentIcon.RenderTransform>
+                                        <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                                    </icons:FluentIcon.RenderTransform>
+                                </icons:FluentIcon>
+                            </controls:SettingsCard.HeaderIcon>
+                            <ToggleSwitch x:Name="UseGlobalProxyAuth" />
+                        </controls:SettingsCard>
+                        <controls:SettingsCard
+                            IsEnabled="{x:Bind IsProxyAuthEnabled(UseGlobalProxy.IsOn, UseGlobalProxyAuth.IsOn), Mode=OneWay}">
+                            <controls:SettingsCard.Header>
+                                <Binding Path="[Settings_Label_ProxyUsername]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Header>
+                            <controls:SettingsCard.Description>
+                                <Binding Path="[Settings_Label_ProxyUsernameDescription]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Description>
+                            <controls:SettingsCard.HeaderIcon>
+                                <icons:FluentIcon Icon="Person" IconSize="Size24">
+                                    <icons:FluentIcon.RenderTransform>
+                                        <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                                    </icons:FluentIcon.RenderTransform>
+                                </icons:FluentIcon>
+                            </controls:SettingsCard.HeaderIcon>
+                            <TextBox x:Name="ProxyUsername" MinWidth="200" />
+                        </controls:SettingsCard>
+                        <controls:SettingsCard
+                            IsEnabled="{x:Bind IsProxyAuthEnabled(UseGlobalProxy.IsOn, UseGlobalProxyAuth.IsOn), Mode=OneWay}">
+                            <controls:SettingsCard.Header>
+                                <Binding Path="[Settings_Label_ProxyPassword]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Header>
+                            <controls:SettingsCard.Description>
+                                <Binding Path="[Settings_Label_ProxyPasswordDescription]" Source="{StaticResource Loc}" />
+                            </controls:SettingsCard.Description>
+                            <controls:SettingsCard.HeaderIcon>
+                                <icons:FluentIcon Icon="Password" IconSize="Size24">
+                                    <icons:FluentIcon.RenderTransform>
+                                        <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+                                    </icons:FluentIcon.RenderTransform>
+                                </icons:FluentIcon>
+                            </controls:SettingsCard.HeaderIcon>
+                            <PasswordBox x:Name="ProxyPassword" MinWidth="200" />
+                        </controls:SettingsCard>
+                    </controls:SettingsExpander.Items>
+                    <ToggleSwitch x:Name="UseGlobalProxy" />
+                </controls:SettingsExpander>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

@@ -1,0 +1,38 @@
+<Application x:Class="Mass.WinUI.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:conv="using:Mass.WinUI.Converters"
+             xmlns:converters="using:CommunityToolkit.WinUI.Converters" xmlns:devWinUi="using:DevWinUI"
+             xmlns:loc="using:Mass.WinUI.Localization">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources />
+                <ResourceDictionary Source="ms-appx:///DevWinUI.Controls/Themes/Generic.xaml" />
+                <ResourceDictionary Source="/Controls/AppNavigationViewItem.xaml" />
+                <ResourceDictionary Source="/Controls/GameCard.xaml" />
+                <ResourceDictionary Source="/Controls/GameInfoTemplate.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <BitmapImage x:Key="AppLogo" UriSource="ms-appx:///resources/images/logo/logo-light.png" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <BitmapImage x:Key="AppLogo" UriSource="ms-appx:///resources/images/logo/logo-dark.png" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <converters:StringFormatConverter x:Key="StringFormatConverter" />
+            <FontFamily x:Key="SoraMedium">ms-appx:///resources/fonts/sora-medium.ttf#Sora</FontFamily>
+            <FontFamily x:Key="SoraMediumMixYaHei">ms-appx:///resources/fonts/sora-medium.ttf#Sora,Microsoft YaHei UI</FontFamily>
+            <devWinUi:NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
+            <Thickness x:Key="NavigationViewContentMargin">0,48,0,0</Thickness>
+            <loc:LocalizationSource x:Key="Loc" />
+            <conv:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
+            <converters:DoubleToVisibilityConverter x:Key="DoubleToVisibilityConverter" />
+            <conv:DateTimeToStringFormatConverter x:Key="DateTimeToStringFormatConverter" />
+            <converters:CollectionVisibilityConverter x:Key="CollectionVisibilityConverter" />
+            <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+            <conv:BoolToStringConverter x:Key="BoolToStringConverter" />
+            <conv:BoolToBrushConverter x:Key="BoolToBrushConverter" />
+            <converters:BoolNegationConverter x:Key="BoolNegationConverter" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

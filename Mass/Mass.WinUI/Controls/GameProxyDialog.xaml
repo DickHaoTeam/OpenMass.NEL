@@ -1,0 +1,186 @@
+<ContentDialog x:Class="Mass.WinUI.Controls.GameProxyDialog"
+               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               DefaultButton="Primary" Style="{StaticResource DefaultContentDialogStyle}">
+    <ContentDialog.PrimaryButtonText>
+        <Binding Path="[GameProxyDialog_Button_Confirm]" Source="{StaticResource Loc}" />
+    </ContentDialog.PrimaryButtonText>
+    <Grid Width="480">
+        <Pivot>
+            <Pivot.Items>
+                <PivotItem>
+                    <PivotItem.Header>
+                        <Binding Path="[GameProxyDialog_Tab_BasicInfo]" Source="{StaticResource Loc}" />
+                    </PivotItem.Header>
+                    <ScrollViewer ScrollViewer.VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="0,12,0,4" Spacing="20">
+                            <StackPanel Padding="4,0,4,0" Spacing="12">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"
+                                               Style="{StaticResource CaptionTextBlockStyle}">
+                                        <TextBlock.Text>
+                                            <Binding Path="[GameProxyDialog_Label_ServerName]"
+                                                     Source="{StaticResource Loc}" />
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                    <TextBlock x:Name="InstanceName" FontSize="24" FontWeight="SemiBold"
+                                               IsTextSelectionEnabled="True" Text="Minecraft 1.20.1 Pro Instance"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+                                <StackPanel Spacing="2">
+                                    <TextBlock Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"
+                                               Style="{StaticResource CaptionTextBlockStyle}">
+                                        <TextBlock.Text>
+                                            <Binding Path="[GameProxyDialog_Label_PlayerName]"
+                                                     Source="{StaticResource Loc}" />
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                    <TextBlock x:Name="PlayerName" FontSize="16" IsTextSelectionEnabled="True" />
+                                </StackPanel>
+                            </StackPanel>
+                            <Border Padding="16,16,16,16"
+                                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1,1,1,1"
+                                    CornerRadius="8">
+                                <StackPanel Spacing="12">
+                                    <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}">
+                                        <TextBlock.Text>
+                                            <Binding Path="[GameProxyDialog_Label_Details]"
+                                                     Source="{StaticResource Loc}" />
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto"
+                                          RowSpacing="10">
+                                        <TextBlock Grid.Row="0" VerticalAlignment="Center"
+                                                   Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"
+                                                   Style="{StaticResource CaptionTextBlockStyle}">
+                                            <TextBlock.Text>
+                                                <Binding Path="[GameProxyDialog_Label_ServerId]"
+                                                         Source="{StaticResource Loc}" />
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                        <TextBlock x:Name="InstanceId" Grid.Row="0" Grid.Column="1"
+                                                   HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                   IsTextSelectionEnabled="True" />
+                                        <TextBlock Grid.Row="1" VerticalAlignment="Center"
+                                                   Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"
+                                                   Style="{StaticResource CaptionTextBlockStyle}">
+                                            <TextBlock.Text>
+                                                <Binding Path="[GameProxyDialog_Label_Version]"
+                                                         Source="{StaticResource Loc}" />
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                        <TextBlock x:Name="GameVersion" Grid.Row="1" Grid.Column="1"
+                                                   HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                   IsTextSelectionEnabled="True" />
+                                        <TextBlock Grid.Row="2" VerticalAlignment="Center"
+                                                   Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"
+                                                   Style="{StaticResource CaptionTextBlockStyle}">
+                                            <TextBlock.Text>
+                                                <Binding Path="[GameProxyDialog_Label_LocalAddress]"
+                                                         Source="{StaticResource Loc}" />
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                        <TextBlock x:Name="LocalAddress" Grid.Row="2" Grid.Column="1"
+                                                   HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                   IsTextSelectionEnabled="True" />
+                                        <TextBlock Grid.Row="3" VerticalAlignment="Center"
+                                                   Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"
+                                                   Style="{StaticResource CaptionTextBlockStyle}">
+                                            <TextBlock.Text>
+                                                <Binding Path="[GameProxyDialog_Label_ServerAddress]"
+                                                         Source="{StaticResource Loc}" />
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                        <TextBlock x:Name="ServerAddress" Grid.Row="3" Grid.Column="1"
+                                                   HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                   IsTextSelectionEnabled="True" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </PivotItem>
+                <PivotItem>
+                    <PivotItem.Header>
+                        <Binding Path="[GameProxyDialog_Tab_NetworkSettings]" Source="{StaticResource Loc}" />
+                    </PivotItem.Header>
+                    <ScrollViewer ScrollViewer.VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="0,12,0,0" Spacing="18">
+                            <ToggleSwitch x:Name="UseProxySwitch" Toggled="UseProxySwitchOnToggled">
+                                <ToggleSwitch.Header>
+                                    <Binding Path="[GameProxyDialog_Label_UseSocks5]" Source="{StaticResource Loc}" />
+                                </ToggleSwitch.Header>
+                            </ToggleSwitch>
+                            <StackPanel Spacing="12">
+                                <Grid ColumnDefinitions="*, 120" ColumnSpacing="12">
+                                    <TextBox x:Name="SocksAddressTextBox"
+                                             IsEnabled="{x:Bind UseProxySwitch.IsOn, Mode=OneWay}"
+                                             TextChanged="SocksAddressTextBoxOnTextChanged">
+                                        <TextBox.Header>
+                                            <Binding Path="[GameProxyDialog_Label_ProxyAddress]"
+                                                     Source="{StaticResource Loc}" />
+                                        </TextBox.Header>
+                                        <TextBox.PlaceholderText>
+                                            <Binding Path="[GameProxyDialog_Placeholder_ProxyAddress]"
+                                                     Source="{StaticResource Loc}" />
+                                        </TextBox.PlaceholderText>
+                                    </TextBox>
+                                    <NumberBox x:Name="SocksPortNumberBox" Grid.Column="1" Maximum="65535" Minimum="1"
+                                               PlaceholderText="1080" SpinButtonPlacementMode="Hidden"
+                                               ValidationMode="InvalidInputOverwritten"
+                                               IsEnabled="{x:Bind UseProxySwitch.IsOn, Mode=OneWay}">
+                                        <NumberBox.Header>
+                                            <Binding Path="[GameProxyDialog_Label_Port]" Source="{StaticResource Loc}" />
+                                        </NumberBox.Header>
+                                    </NumberBox>
+                                </Grid>
+                                <MenuFlyoutSeparator Margin="0,5,0,5" />
+                                <ToggleSwitch x:Name="UseAuthSwitch"
+                                              IsEnabled="{x:Bind UseProxySwitch.IsOn, Mode=OneWay}"
+                                              Toggled="UseAuthSwitchOnToggled">
+                                    <ToggleSwitch.Header>
+                                        <Binding Path="[GameProxyDialog_Label_UseAuthentication]"
+                                                 Source="{StaticResource Loc}" />
+                                    </ToggleSwitch.Header>
+                                </ToggleSwitch>
+                                <Grid ColumnDefinitions="*, *" ColumnSpacing="12">
+                                    <TextBox x:Name="SocksUsernameTextBox"
+                                             IsEnabled="{x:Bind IsAuthFieldsEnabled(UseProxySwitch.IsOn, UseAuthSwitch.IsOn), Mode=OneWay}"
+                                             TextChanged="SocksUsernameTextBoxOnTextChanged">
+                                        <TextBox.Header>
+                                            <Binding Path="[GameProxyDialog_Label_Username]"
+                                                     Source="{StaticResource Loc}" />
+                                        </TextBox.Header>
+                                    </TextBox>
+                                    <TextBox x:Name="SocksPasswordTextBox" Grid.Column="1"
+                                             IsEnabled="{x:Bind IsAuthFieldsEnabled(UseProxySwitch.IsOn, UseAuthSwitch.IsOn), Mode=OneWay}"
+                                             TextChanged="SocksPasswordBoxOnTextChanged">
+                                        <TextBox.Header>
+                                            <Binding Path="[GameProxyDialog_Label_Password]"
+                                                     Source="{StaticResource Loc}" />
+                                        </TextBox.Header>
+                                    </TextBox>
+                                </Grid>
+                                <StackPanel Margin="0,8,0,0" Orientation="Horizontal" Spacing="12">
+                                    <Button Style="{StaticResource AccentButtonStyle}"
+                                            IsEnabled="{x:Bind UseProxySwitch.IsOn, Mode=OneWay}"
+                                            Click="CheckProxyButtonClick">
+                                        <Binding Path="[GameProxyDialog_Button_TestConnection]"
+                                                 Source="{StaticResource Loc}" />
+                                    </Button>
+                                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="8">
+                                        <ProgressRing x:Name="ProxyCheckRing" Width="16" Height="16" IsActive="False" />
+                                        <TextBlock x:Name="CheckResultTextBlock" VerticalAlignment="Center"
+                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                   Style="{StaticResource CaptionTextBlockStyle}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </PivotItem>
+            </Pivot.Items>
+        </Pivot>
+    </Grid>
+</ContentDialog>

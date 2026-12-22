@@ -1,0 +1,78 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <AssemblyName>Mass.WinUI</AssemblyName>
+        <RootNamespace>Mass.WinUI</RootNamespace>
+        <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+        <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+        <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+        <LangVersion>latest</LangVersion>
+        <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+        <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+        <Nullable>enable</Nullable>
+        <OutputType>WinExe</OutputType>
+        <PlatformTarget>x64</PlatformTarget>
+        <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+        <UseWinUI>true</UseWinUI>
+        <WindowsPackageType>None</WindowsPackageType>
+        <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+        <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+        <StartupObject>Mass.WinUI.Program</StartupObject>
+        <ApplicationManifest>app.manifest</ApplicationManifest>
+    </PropertyGroup>
+    <ItemGroup>
+        <EmbeddedResource Update="Mass.WinUI.Localization.Strings.resx" LogicalName="Mass.WinUI.Localization.Strings.resources"/>
+    </ItemGroup>
+    <PropertyGroup>
+        <ExternalAssetsDir Condition="'$(ExternalAssetsDir)' == ''">$(MSBuildThisFileDirectory)..\lib</ExternalAssetsDir>
+    </PropertyGroup>
+    <Target Name="CopyExternalRuntimeAssets" AfterTargets="Build" Condition="Exists('$(ExternalAssetsDir)')">
+        <ItemGroup>
+            <ExternalResourceFiles Include="$(ExternalAssetsDir)\resources\**\*"/>
+            <ExternalNpuFiles Include="$(ExternalAssetsDir)\NpuDetect\**\*"/>
+            <ExternalNativeExtras Include="$(ExternalAssetsDir)\Matrix.Native.dll;$(ExternalAssetsDir)\Mass.Runtime.dll;$(ExternalAssetsDir)\Mass.Runtime64.dll;$(ExternalAssetsDir)\Mass.WebRtc.dll;$(ExternalAssetsDir)\FastWin32.dll;$(ExternalAssetsDir)\NullGuard.dll" Condition="Exists('%(Identity)')"/>
+        </ItemGroup>
+        <Copy SourceFiles="@(ExternalResourceFiles)" DestinationFiles="@(ExternalResourceFiles->'$(TargetDir)resources\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true"/>
+        <Copy SourceFiles="@(ExternalNpuFiles)" DestinationFiles="@(ExternalNpuFiles->'$(TargetDir)NpuDetect\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true"/>
+        <Copy SourceFiles="@(ExternalNativeExtras)" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true"/>
+    </Target>
+    <ItemGroup>
+        <ProjectReference Include="..\Mass.Application\Mass.Application.csproj"/>
+        <ProjectReference Include="..\Mass.Application.Desktop\Mass.Application.Desktop.csproj"/>
+        <ProjectReference Include="..\Mass.Application.Mobile\Mass.Application.Mobile.csproj"/>
+        <ProjectReference Include="..\Mass.Bedrock.Proxy\Mass.Bedrock.Proxy.csproj"/>
+        <ProjectReference Include="..\Mass.Common\Mass.Common.csproj"/>
+        <ProjectReference Include="..\Mass.Domain\Mass.Domain.csproj"/>
+        <ProjectReference Include="..\Mass.Domain.Desktop\Mass.Domain.Desktop.csproj"/>
+        <ProjectReference Include="..\Mass.Domain.Mobile\Mass.Domain.Mobile.csproj"/>
+        <ProjectReference Include="..\Mass.Game.Launcher\Mass.Game.Launcher.csproj"/>
+        <ProjectReference Include="..\Mass.Game.Proxy\Mass.Game.Proxy.csproj"/>
+        <ProjectReference Include="..\Matrix.Core\Matrix.Core.csproj"/>
+    </ItemGroup>
+    <ItemGroup>
+        <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2"/>
+        <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.4948"/>
+        <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2"/>
+        <PackageReference Include="CommunityToolkit.Common" Version="8.2.1"/>
+        <PackageReference Include="CommunityToolkit.WinUI.Animations" Version="8.3.260211-preview1"/>
+        <PackageReference Include="CommunityToolkit.WinUI.Behaviors" Version="8.3.260211-preview1"/>
+        <PackageReference Include="CommunityToolkit.WinUI.Controls.LayoutTransformControl" Version="8.3.260211-preview1"/>
+        <PackageReference Include="CommunityToolkit.WinUI.Controls.Primitives" Version="8.3.260211-preview1"/>
+        <PackageReference Include="CommunityToolkit.WinUI.Controls.Segmented" Version="8.3.260211-preview1"/>
+        <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.3.260211-preview1"/>
+        <PackageReference Include="CommunityToolkit.WinUI.Converters" Version="8.3.260211-preview1"/>
+        <PackageReference Include="CommunityToolkit.WinUI.Extensions" Version="8.3.260211-preview1"/>
+        <PackageReference Include="CommunityToolkit.WinUI.Helpers" Version="8.3.260211-preview1"/>
+        <PackageReference Include="CommunityToolkit.WinUI.Media" Version="8.3.260211-preview1"/>
+        <PackageReference Include="CommunityToolkit.WinUI.Triggers" Version="8.3.260211-preview1"/>
+        <PackageReference Include="DevWinUI" Version="9.9.3"/>
+        <PackageReference Include="DevWinUI.Controls" Version="9.9.3"/>
+        <PackageReference Include="FluentIcons.WinUI" Version="2.0.318"/>
+        <PackageReference Include="WinUI.TableView" Version="1.4.0"/>
+        <PackageReference Include="Microsoft.Graphics.Win2D" Version="1.4.0"/>
+        <PackageReference Include="Microsoft.Xaml.Behaviors.WinUI.Managed" Version="3.0.1"/>
+        <PackageReference Include="CommunityToolkit.Labs.WinUI.Controls.TokenView" Version="0.1.251217-build.2433"/>
+        <PackageReference Include="QRCoder" Version="1.7.0"/>
+        <PackageReference Include="Serilog" Version="4.3.0"/>
+        <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="9.0.0"/>
+    </ItemGroup>
+</Project>

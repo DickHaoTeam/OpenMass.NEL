@@ -1,0 +1,520 @@
+<ContentDialog x:Class="Mass.WinUI.Controls.PaymentDialog"
+               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:animations="using:CommunityToolkit.WinUI.Animations"
+               xmlns:controls="using:CommunityToolkit.WinUI.Controls"
+               xmlns:vm="using:Mass.WinUI.ViewModels" x:Name="RootDialog"
+               Style="{StaticResource DefaultContentDialogStyle}">
+    <ContentDialog.Title>
+        <Binding Path="[PaymentDialog_Title]" Source="{StaticResource Loc}" />
+    </ContentDialog.Title>
+    <ContentDialog.IsPrimaryButtonEnabled>
+        <Binding Converter="{StaticResource BoolNegationConverter}" Path="IsRunning" />
+    </ContentDialog.IsPrimaryButtonEnabled>
+    <ContentDialog.PrimaryButtonText>
+        <Binding Path="[Common_Button_Cancel]" Source="{StaticResource Loc}" />
+    </ContentDialog.PrimaryButtonText>
+    <ContentDialog.Resources>
+        <DataTemplate x:Key="TopUpTemplate">
+            <Grid x:Name="TopGrid" Margin="6,6,6,6">
+                <Grid.Shadow>
+                    <ThemeShadow />
+                </Grid.Shadow>
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Style="{StaticResource CardTitleStyle}">
+                            <TextBlock.Text>
+                                <Binding Path="Name" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource CardSubtitleStyle}">
+                            <TextBlock.Text>
+                                <Binding Path="Description" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                        <Grid Margin="0,8,0,0" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <TextBlock Style="{StaticResource PriceTextStyle}">
+                                <Run Text="¥ " />
+                                <Run>
+                                    <Binding Path="Price" />
+                                </Run>
+                            </TextBlock>
+                            <ItemsRepeater Grid.Column="1">
+                                <ItemsRepeater.ItemsSource>
+                                    <Binding ElementName="RootDialog" Path="DataContext.PayMethods" />
+                                </ItemsRepeater.ItemsSource>
+                                <ItemsRepeater.Layout>
+                                    <StackLayout Orientation="Horizontal" Spacing="8" />
+                                </ItemsRepeater.Layout>
+                            </ItemsRepeater>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </DataTemplate>
+        <animations:ImplicitAnimationSet x:Key="ShowTransitions">
+            <animations:OffsetAnimation Duration="0:0:0.4" EasingMode="EaseOut" From="24,0,0" To="0" />
+            <animations:OpacityAnimation Duration="0:0:0.2" EasingMode="EaseOut" From="0" To="1" />
+        </animations:ImplicitAnimationSet>
+        <Style x:Key="PriceTextStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource SoraMediumMixYaHei}" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <animations:ImplicitAnimationSet x:Key="HideTransitions">
+            <animations:OffsetAnimation Duration="0:0:0.2" EasingMode="EaseOut" From="0,0,0" To="-24,0,0" />
+            <animations:OpacityAnimation Duration="0:0:0.1" EasingMode="EaseOut" From="1" To="0" />
+        </animations:ImplicitAnimationSet>
+        <DataTemplate x:Key="CustomTopUpTemplate">
+            <Grid x:Name="CustomTopGrid" Margin="6,6,6,6">
+                <Grid.Shadow>
+                    <ThemeShadow />
+                </Grid.Shadow>
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Style="{StaticResource CardTitleStyle}">
+                            <TextBlock.Text>
+                                <Binding Path="[PaymentDialog_Label_Custom]" Source="{StaticResource Loc}" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource CardSubtitleStyle}">
+                            <TextBlock.Text>
+                                <Binding Path="[PaymentDialog_Label_CustomDescription]" Source="{StaticResource Loc}" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                        <Grid Margin="0,8,0,0" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="8">
+                                <NumberBox Width="92" Height="36" VerticalAlignment="Center" Maximum="500" Minimum="2"
+                                           SpinButtonPlacementMode="Hidden" ValidationMode="InvalidInputOverwritten">
+                                    <NumberBox.PlaceholderText>
+                                        <Binding Path="[PaymentDialog_Placeholder_Quantity]"
+                                                 Source="{StaticResource Loc}" />
+                                    </NumberBox.PlaceholderText>
+                                    <NumberBox.Value>
+                                        <Binding ElementName="RootDialog" Mode="TwoWay"
+                                                 Path="DataContext.CustomCoinAmount" />
+                                    </NumberBox.Value>
+                                </NumberBox>
+                                <TextBlock Style="{StaticResource PriceTextStyle}">
+                                    <TextBlock.Text>
+                                        <Binding Path="[PaymentDialog_Label_CoinsUnit]" Source="{StaticResource Loc}" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </StackPanel>
+                            <ItemsRepeater Grid.Column="1">
+                                <ItemsRepeater.ItemsSource>
+                                    <Binding ElementName="RootDialog" Path="DataContext.PayMethods" />
+                                </ItemsRepeater.ItemsSource>
+                                <ItemsRepeater.Layout>
+                                    <StackLayout Orientation="Horizontal" Spacing="8" />
+                                </ItemsRepeater.Layout>
+                            </ItemsRepeater>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </DataTemplate>
+        <Style x:Key="CardTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource SoraMediumMixYaHei}" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+        <Style x:Key="CardSubtitleStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource SoraMediumMixYaHei}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+        </Style>
+        <Style x:Key="CardBorderStyle" TargetType="Border">
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="14,14,14,14" />
+            <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1,1,1,1" />
+            <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultSolidBrush}" />
+        </Style>
+    </ContentDialog.Resources>
+    <ContentDialog.DataContext>
+        <vm:PaymentViewModel />
+    </ContentDialog.DataContext>
+    <Grid x:Name="RootContent" MinWidth="280" MaxWidth="912" RowDefinitions="Auto,Auto,*">
+        <controls:Segmented Grid.Row="0" HorizontalAlignment="Stretch" SelectionMode="Single">
+            <controls:Segmented.IsEnabled>
+                <Binding Path="CanSelect" />
+            </controls:Segmented.IsEnabled>
+            <controls:Segmented.SelectedIndex>
+                <Binding Mode="TwoWay" Path="SelectedIndex" />
+            </controls:Segmented.SelectedIndex>
+            <controls:Segmented.Visibility>
+                <Binding Converter="{StaticResource BoolToVisibilityConverter}" ConverterParameter="True" Mode="OneWay"
+                         Path="Ordering" />
+            </controls:Segmented.Visibility>
+            <controls:Segmented.Items>
+                <controls:SegmentedItem FontFamily="{StaticResource SoraMediumMixYaHei}">
+                    <Binding Path="[PaymentDialog_Tab_TopUp]" Source="{StaticResource Loc}" />
+                </controls:SegmentedItem>
+                <controls:SegmentedItem FontFamily="{StaticResource SoraMediumMixYaHei}">
+                    <Binding Path="[PaymentDialog_Tab_Products]" Source="{StaticResource Loc}" />
+                </controls:SegmentedItem>
+                <controls:SegmentedItem FontFamily="{StaticResource SoraMediumMixYaHei}">
+                    <Binding Path="[PaymentDialog_Tab_RedeemCode]" Source="{StaticResource Loc}" />
+                </controls:SegmentedItem>
+                <controls:SegmentedItem FontFamily="{StaticResource SoraMediumMixYaHei}">
+                    <Binding Path="[PaymentDialog_Tab_OrderHistory]" Source="{StaticResource Loc}" />
+                </controls:SegmentedItem>
+            </controls:Segmented.Items>
+        </controls:Segmented>
+        <Grid x:Name="InfoBarHost" Grid.Row="1" />
+        <ScrollViewer x:Name="MainScrollViewer" Grid.Row="2" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                      ScrollViewer.VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid x:Name="PaymentSkeletonInner" VerticalAlignment="Top">
+                    <Grid.Visibility>
+                        <Binding Converter="{StaticResource BoolToVisibilityConverter}" Mode="OneWay" Path="IsLoading" />
+                    </Grid.Visibility>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="140" />
+                        <RowDefinition Height="8" />
+                        <RowDefinition Height="140" />
+                        <RowDefinition Height="8" />
+                        <RowDefinition Height="140" />
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0" ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <Border Margin="6,6,6,6" Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                                CornerRadius="12" />
+                        <Border Grid.Column="1" Margin="6,6,6,6"
+                                Background="{ThemeResource SubtleFillColorSecondaryBrush}" CornerRadius="12" />
+                    </Grid>
+                    <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <Border Margin="6,6,6,6" Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                                CornerRadius="12" />
+                        <Border Grid.Column="1" Margin="6,6,6,6"
+                                Background="{ThemeResource SubtleFillColorSecondaryBrush}" CornerRadius="12" />
+                    </Grid>
+                    <Border Grid.Row="4" Margin="6,6,6,6" Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                            CornerRadius="12" />
+                </Grid>
+                <controls:SwitchPresenter TargetType="x:Int32">
+                    <controls:SwitchPresenter.Visibility>
+                        <Binding Converter="{StaticResource BoolToVisibilityConverter}" ConverterParameter="True"
+                                 Mode="OneWay" Path="IsLoading" />
+                    </controls:SwitchPresenter.Visibility>
+                    <controls:SwitchPresenter.Value>
+                        <Binding Mode="OneWay" Path="CurrentPage" />
+                    </controls:SwitchPresenter.Value>
+                    <controls:SwitchPresenter.SwitchCases>
+                        <controls:Case Value="-2">
+                            <StackPanel Margin="0,16,0,0" HorizontalAlignment="Center" Spacing="12">
+                                <Border Width="88" Height="88" Margin="0,8,0,4" HorizontalAlignment="Center"
+                                        Background="#FF22C55E" CornerRadius="44">
+                                    <FontIcon FontFamily="Segoe MDL2 Assets" FontSize="44" Foreground="#FFFFFFFF"
+                                              Glyph="" />
+                                </Border>
+                                <TextBlock HorizontalAlignment="Center"
+                                           FontFamily="{StaticResource SoraMediumMixYaHei}" FontSize="22"
+                                           FontWeight="SemiBold">
+                                    <TextBlock.Text>
+                                        <Binding Path="[PaymentDialog_Title_Success]" Source="{StaticResource Loc}" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                <TextBlock HorizontalAlignment="Center"
+                                           FontFamily="{StaticResource SoraMediumMixYaHei}" FontSize="16" Opacity="0.9">
+                                    <TextBlock.Text>
+                                        <Binding Path="Order.Name" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                <TextBlock HorizontalAlignment="Center"
+                                           FontFamily="{StaticResource SoraMediumMixYaHei}" FontSize="18"
+                                           FontWeight="SemiBold">
+                                    <TextBlock.Text>
+                                        <Binding Converter="{StaticResource StringFormatConverter}"
+                                                 ConverterParameter="¥ {0}" Path="Order.Price" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                <TextBlock HorizontalAlignment="Center"
+                                           FontFamily="{StaticResource SoraMediumMixYaHei}" FontSize="12"
+                                           IsTextSelectionEnabled="True" Opacity="0.7">
+                                    <Run>
+                                        <Binding Path="[PaymentDialog_Label_OrderPrefix]" Source="{StaticResource Loc}" />
+                                    </Run>
+                                    <Run>
+                                        <Binding Path="Order.Number" />
+                                    </Run>
+                                </TextBlock>
+                                <TextBlock HorizontalAlignment="Center"
+                                           FontFamily="{StaticResource SoraMediumMixYaHei}" FontSize="13" Opacity="0.8">
+                                    <TextBlock.Text>
+                                        <Binding Path="[PaymentDialog_Label_SuccessMessage]"
+                                                 Source="{StaticResource Loc}" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </StackPanel>
+                        </controls:Case>
+                        <controls:Case Value="-1">
+                            <StackPanel Margin="0,16,0,0" HorizontalAlignment="Center" Spacing="12">
+                                <TextBlock HorizontalAlignment="Center"
+                                           FontFamily="{StaticResource SoraMediumMixYaHei}" FontSize="20"
+                                           FontWeight="SemiBold">
+                                    <TextBlock.Text>
+                                        <Binding Path="Order.Name" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                <TextBlock HorizontalAlignment="Center"
+                                           FontFamily="{StaticResource SoraMediumMixYaHei}" FontSize="18"
+                                           FontWeight="SemiBold">
+                                    <TextBlock.Text>
+                                        <Binding Converter="{StaticResource StringFormatConverter}"
+                                                 ConverterParameter="¥ {0}" Mode="OneWay" Path="Order.Price" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                <TextBlock HorizontalAlignment="Center"
+                                           FontFamily="{StaticResource SoraMediumMixYaHei}" FontSize="12"
+                                           IsTextSelectionEnabled="True" Opacity="0.7">
+                                    <TextBlock.Text>
+                                        <Binding Converter="{StaticResource StringFormatConverter}"
+                                                 ConverterParameter="{Binding [EventManager_Message_OrderNumber], Source={StaticResource Loc}}"
+                                                 Mode="OneWay" Path="Order.Number" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                <Border Padding="14,14,14,14" HorizontalAlignment="Center" Background="#FFFFFFFF"
+                                        BorderBrush="{ThemeResource CardStrokeColorDefaultSolidBrush}"
+                                        BorderThickness="1,1,1,1" CornerRadius="12">
+                                    <Image Width="180" Height="180" Stretch="Uniform">
+                                        <Image.Source>
+                                            <Binding Path="Order.Image" />
+                                        </Image.Source>
+                                    </Image>
+                                </Border>
+                                <TextBlock HorizontalAlignment="Center" FontSize="13" Opacity="0.8">
+                                    <TextBlock.Text>
+                                        <Binding Path="[PaymentDialog_Label_ScanQRCode]" Source="{StaticResource Loc}" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </StackPanel>
+                        </controls:Case>
+                        <controls:Case Value="0">
+                            <Grid Margin="0,8,0,8"
+                                  animations:Implicit.HideAnimations="{StaticResource HideTransitions}"
+                                  animations:Implicit.ShowAnimations="{StaticResource ShowTransitions}"
+                                  RowDefinitions="Auto,Auto,Auto,*">
+                                <InfoBar Grid.Row="0" Margin="0,8,0,4" Padding="10,6,10,6"
+                                         FontFamily="{StaticResource SoraMediumMixYaHei}" IsClosable="False"
+                                         IsOpen="True" Severity="Informational">
+                                    <StackPanel Margin="0,2,0,0" Spacing="3">
+                                        <TextBlock FontFamily="{StaticResource SoraMediumMixYaHei}" FontSize="12"
+                                                   TextWrapping="Wrap">
+                                            <TextBlock.Text>
+                                                <Binding Path="ShopDescription" />
+                                            </TextBlock.Text>
+                                            <TextBlock.Visibility>
+                                                <Binding Converter="{StaticResource BoolToVisibilityConverter}"
+                                                         Path="HasShopDescription" />
+                                            </TextBlock.Visibility>
+                                        </TextBlock>
+                                        <TextBlock FontFamily="{StaticResource SoraMediumMixYaHei}" FontSize="12">
+                                            <Run Text="Mass 标准版与高级版功能完全相同，" />
+                                            <Run Foreground="{ThemeResource AccentFillColorDefaultBrush}"
+                                                 Text="仅高级版额外支持「布吉岛 Native 协议」" />
+                                        </TextBlock>
+                                    </StackPanel>
+                                </InfoBar>
+                                <TextBlock Grid.Row="1" Margin="6,8,6,4"
+                                           FontFamily="{StaticResource SoraMediumMixYaHei}" FontWeight="Bold">
+                                    <Run>
+                                        <Binding Path="[PaymentDialog_Label_AvailableCoins]"
+                                                 Source="{StaticResource Loc}" />
+                                    </Run>
+                                    <Run>
+                                        <Binding Path="Balance" />
+                                    </Run>
+                                </TextBlock>
+                                <Grid Grid.Row="2" Margin="0,4,4,0" VerticalAlignment="Center"
+                                      ColumnDefinitions="Auto,*">
+                                    <controls:Segmented Grid.Column="0" Margin="0,0,8,0" HorizontalAlignment="Left"
+                                                        SelectionMode="Single">
+                                        <controls:Segmented.ItemsSource>
+                                            <Binding Path="TopUpGroups" />
+                                        </controls:Segmented.ItemsSource>
+                                        <controls:Segmented.SelectedIndex>
+                                            <Binding Mode="TwoWay" Path="SelectedTopUpGroupIndex" />
+                                        </controls:Segmented.SelectedIndex>
+                                        <controls:Segmented.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock FontFamily="{StaticResource SoraMediumMixYaHei}">
+                                                    <TextBlock.Text>
+                                                        <Binding Path="GroupName" />
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </controls:Segmented.ItemTemplate>
+                                    </controls:Segmented>
+                                </Grid>
+                                <ItemsRepeater Grid.Row="3" ItemTemplate="{StaticResource TopUpTemplate}">
+                                    <ItemsRepeater.ItemsSource>
+                                        <Binding Path="SelectedTopUpGroup.TopUps" />
+                                    </ItemsRepeater.ItemsSource>
+                                    <ItemsRepeater.Layout>
+                                        <UniformGridLayout ItemsStretch="Fill" MaximumRowsOrColumns="2"
+                                                           MinItemHeight="136" MinItemWidth="360"
+                                                           Orientation="Horizontal" />
+                                    </ItemsRepeater.Layout>
+                                </ItemsRepeater>
+                            </Grid>
+                        </controls:Case>
+                        <controls:Case Value="1">
+                            <Grid animations:Implicit.HideAnimations="{StaticResource HideTransitions}"
+                                  animations:Implicit.ShowAnimations="{StaticResource ShowTransitions}"
+                                  RowDefinitions="Auto,Auto,Auto,*">
+                                <InfoBar Grid.Row="0" Margin="0,8,0,4" Padding="10,6,10,6"
+                                         FontFamily="{StaticResource SoraMediumMixYaHei}" IsClosable="False"
+                                         IsOpen="True" Severity="Informational">
+                                    <StackPanel Margin="0,2,0,0" Spacing="3">
+                                        <TextBlock FontFamily="{StaticResource SoraMediumMixYaHei}" FontSize="12"
+                                                   TextWrapping="Wrap">
+                                            <TextBlock.Text>
+                                                <Binding Path="ShopDescription" />
+                                            </TextBlock.Text>
+                                            <TextBlock.Visibility>
+                                                <Binding Converter="{StaticResource BoolToVisibilityConverter}"
+                                                         Path="HasShopDescription" />
+                                            </TextBlock.Visibility>
+                                        </TextBlock>
+                                        <TextBlock FontFamily="{StaticResource SoraMediumMixYaHei}" FontSize="12">
+                                            <Run Text="Mass 标准版与高级版功能完全相同，" />
+                                            <Run Foreground="{ThemeResource AccentFillColorDefaultBrush}"
+                                                 Text="仅高级版额外支持「布吉岛 Native 协议」" />
+                                        </TextBlock>
+                                    </StackPanel>
+                                </InfoBar>
+                                <TextBlock Grid.Row="1" Margin="6,8,6,4"
+                                           FontFamily="{StaticResource SoraMediumMixYaHei}" FontWeight="Bold">
+                                    <Run>
+                                        <Binding Path="[PaymentDialog_Label_AvailableCoins]"
+                                                 Source="{StaticResource Loc}" />
+                                    </Run>
+                                    <Run>
+                                        <Binding Path="Balance" />
+                                    </Run>
+                                </TextBlock>
+                                <Grid Grid.Row="2" Margin="0,4,4,0" VerticalAlignment="Center"
+                                      ColumnDefinitions="Auto,*">
+                                    <controls:Segmented Grid.Column="0" Margin="0,0,8,0" HorizontalAlignment="Left"
+                                                        SelectionMode="Single">
+                                        <controls:Segmented.ItemsSource>
+                                            <Binding Path="ProductGroups" />
+                                        </controls:Segmented.ItemsSource>
+                                        <controls:Segmented.SelectedIndex>
+                                            <Binding Mode="TwoWay" Path="SelectedProductGroupIndex" />
+                                        </controls:Segmented.SelectedIndex>
+                                        <controls:Segmented.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock FontFamily="{StaticResource SoraMediumMixYaHei}">
+                                                    <TextBlock.Text>
+                                                        <Binding Path="GroupName" />
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </controls:Segmented.ItemTemplate>
+                                    </controls:Segmented>
+                                </Grid>
+                                <ItemsRepeater Grid.Row="3" Margin="0,8,0,0">
+                                    <ItemsRepeater.ItemsSource>
+                                        <Binding Path="SelectedProductGroup.Products" />
+                                    </ItemsRepeater.ItemsSource>
+                                    <ItemsRepeater.Layout>
+                                        <UniformGridLayout ItemsStretch="Fill" MaximumRowsOrColumns="2"
+                                                           MinItemWidth="260" Orientation="Horizontal" />
+                                    </ItemsRepeater.Layout>
+                                </ItemsRepeater>
+                            </Grid>
+                        </controls:Case>
+                        <controls:Case Value="2">
+                            <Grid animations:Implicit.HideAnimations="{StaticResource HideTransitions}"
+                                  animations:Implicit.ShowAnimations="{StaticResource ShowTransitions}">
+                                <Grid.MinHeight>
+                                    <Binding ElementName="MainScrollViewer" Path="ViewportHeight" />
+                                </Grid.MinHeight>
+                                <Border Width="340" Padding="20,20,20,20" HorizontalAlignment="Center"
+                                        VerticalAlignment="Center" Style="{StaticResource CardBorderStyle}">
+                                    <StackPanel Spacing="6">
+                                        <TextBlock FontFamily="{StaticResource SoraMediumMixYaHei}" FontSize="16"
+                                                   FontWeight="SemiBold">
+                                            <TextBlock.Text>
+                                                <Binding Path="[PaymentDialog_Title_RedeemCode]"
+                                                         Source="{StaticResource Loc}" />
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                        <TextBlock Margin="0,0,0,6" Style="{StaticResource CardSubtitleStyle}">
+                                            <TextBlock.Text>
+                                                <Binding Path="[PaymentDialog_Label_RedeemCodeHint]"
+                                                         Source="{StaticResource Loc}" />
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                        <TextBox FontFamily="{StaticResource SoraMedium}">
+                                            <TextBox.PlaceholderText>
+                                                <Binding Path="[PaymentDialog_Placeholder_RedeemCode]"
+                                                         Source="{StaticResource Loc}" />
+                                            </TextBox.PlaceholderText>
+                                            <TextBox.Text>
+                                                <Binding Mode="TwoWay" Path="Code"
+                                                         UpdateSourceTrigger="PropertyChanged" />
+                                            </TextBox.Text>
+                                        </TextBox>
+                                        <Button Margin="0,12,0,0" Padding="12,6,12,6" HorizontalAlignment="Stretch"
+                                                CornerRadius="6" Style="{StaticResource AccentButtonStyle}">
+                                            <Button.Command>
+                                                <Binding Path="RedeemCodeCommand" />
+                                            </Button.Command>
+                                            <Button.IsEnabled>
+                                                <Binding Converter="{StaticResource BoolNegationConverter}"
+                                                         Mode="OneWay" Path="RedeemCodeCommand.IsRunning" />
+                                            </Button.IsEnabled>
+                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                <FontIcon FontSize="16" Glyph="" />
+                                                <TextBlock FontFamily="{StaticResource SoraMediumMixYaHei}"
+                                                           FontSize="15">
+                                                    <TextBlock.Text>
+                                                        <Binding Path="[PaymentDialog_Button_Redeem]"
+                                                                 Source="{StaticResource Loc}" />
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Button>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </controls:Case>
+                        <controls:Case Value="3">
+                            <StackPanel animations:Implicit.HideAnimations="{StaticResource HideTransitions}"
+                                        animations:Implicit.ShowAnimations="{StaticResource ShowTransitions}">
+                                <TextBlock Margin="6,8,6,4" VerticalAlignment="Center"
+                                           FontFamily="{StaticResource SoraMediumMixYaHei}" FontSize="14"
+                                           FontWeight="SemiBold">
+                                    <TextBlock.Text>
+                                        <Binding Path="[PaymentDialog_Label_RecentOrders]"
+                                                 Source="{StaticResource Loc}" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                <ItemsRepeater>
+                                    <ItemsRepeater.ItemsSource>
+                                        <Binding Path="Orders" />
+                                    </ItemsRepeater.ItemsSource>
+                                    <ItemsRepeater.Layout>
+                                        <StackLayout Spacing="8" />
+                                    </ItemsRepeater.Layout>
+                                </ItemsRepeater>
+                                <TextBlock Margin="0,16,0,8" HorizontalAlignment="Center"
+                                           FontFamily="{StaticResource SoraMediumMixYaHei}" FontSize="11"
+                                           Opacity="0.45">
+                                    <TextBlock.Text>
+                                        <Binding Path="[PaymentDialog_Label_OrderFooter]" Source="{StaticResource Loc}" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </StackPanel>
+                        </controls:Case>
+                    </controls:SwitchPresenter.SwitchCases>
+                </controls:SwitchPresenter>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</ContentDialog>

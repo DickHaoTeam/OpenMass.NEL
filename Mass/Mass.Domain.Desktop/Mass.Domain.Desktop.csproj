@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <AssemblyName>Mass.Domain.Desktop</AssemblyName>
+        <RootNamespace>Mass.Domain.Desktop</RootNamespace>
+        <TargetFramework>net10.0</TargetFramework>
+        <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+        <LangVersion>latest</LangVersion>
+        <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+        <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\Mass.Common\Mass.Common.csproj"/>
+    </ItemGroup>
+</Project>
+

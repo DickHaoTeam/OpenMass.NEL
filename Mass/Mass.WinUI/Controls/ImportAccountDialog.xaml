@@ -1,0 +1,210 @@
+<ContentDialog x:Class="Mass.WinUI.Controls.ImportAccountDialog"
+               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="using:Mass.WinUI.Controls"
+               xmlns:vm="using:Mass.WinUI.ViewModels" DefaultButton="Primary"
+               Style="{StaticResource DefaultContentDialogStyle}">
+    <ContentDialog.Title>
+        <Binding Path="Title" />
+    </ContentDialog.Title>
+    <ContentDialog.PrimaryButtonText>
+        <Binding Path="PrimaryButtonText" />
+    </ContentDialog.PrimaryButtonText>
+    <ContentDialog.CloseButtonText>
+        <Binding Path="[Common_Button_Cancel]" Source="{StaticResource Loc}" />
+    </ContentDialog.CloseButtonText>
+    <ContentDialog.IsPrimaryButtonEnabled>
+        <Binding Path="IsPrimaryButtonEnabled" />
+    </ContentDialog.IsPrimaryButtonEnabled>
+    <ContentDialog.DataContext>
+        <vm:ImportAccountViewModel />
+    </ContentDialog.DataContext>
+    <Grid Width="650" Height="450" Margin="0,4,0,0">
+        <Grid>
+            <Grid.Visibility>
+                <Binding Converter="{StaticResource BoolToVisibilityConverter}" Path="IsStepSelectFile" />
+            </Grid.Visibility>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <StackPanel Margin="0,0,0,16" Spacing="4">
+                <TextBlock FontFamily="{StaticResource SoraMediumMixYaHei}"
+                           Style="{ThemeResource SubtitleTextBlockStyle}">
+                    <TextBlock.Text>
+                        <Binding Path="[ImportAccountDialog_Title]" Source="{StaticResource Loc}" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <TextBlock FontFamily="{StaticResource SoraMediumMixYaHei}" Opacity="0.7"
+                           Style="{ThemeResource CaptionTextBlockStyle}">
+                    <TextBlock.Text>
+                        <Binding Path="[ImportAccountDialog_Label_Instructions]" Source="{StaticResource Loc}" />
+                    </TextBlock.Text>
+                </TextBlock>
+            </StackPanel>
+            <Grid Grid.Row="1">
+                <Border Background="#00FFFFFF" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                        BorderThickness="1,1,1,1" CornerRadius="8">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="16">
+                        <FontIcon HorizontalAlignment="Center" FontSize="48" Glyph="" Opacity="0.6" />
+                        <StackPanel HorizontalAlignment="Center" Spacing="6">
+                            <TextBlock HorizontalAlignment="Center" FontFamily="{StaticResource SoraMediumMixYaHei}"
+                                       Style="{ThemeResource BodyStrongTextBlockStyle}">
+                                <TextBlock.Text>
+                                    <Binding Path="[ImportAccountDialog_Title_DragDrop]" Source="{StaticResource Loc}" />
+                                </TextBlock.Text>
+                            </TextBlock>
+                            <TextBlock HorizontalAlignment="Center" FontFamily="{StaticResource SoraMediumMixYaHei}"
+                                       Opacity="0.5" Style="{ThemeResource CaptionTextBlockStyle}">
+                                <TextBlock.Text>
+                                    <Binding Path="[Common_Label_Or]" Source="{StaticResource Loc}" />
+                                </TextBlock.Text>
+                            </TextBlock>
+                            <Button HorizontalAlignment="Center">
+                                <Button.Command>
+                                    <Binding Path="SelectFileCommand" />
+                                </Button.Command>
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <FontIcon FontSize="14" Glyph="" />
+                                    <TextBlock FontFamily="{StaticResource SoraMediumMixYaHei}">
+                                        <TextBlock.Text>
+                                            <Binding Path="[ImportAccountDialog_Button_Browse]"
+                                                     Source="{StaticResource Loc}" />
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                        <TextBlock HorizontalAlignment="Center" Opacity="0.7"
+                                   Style="{ThemeResource CaptionTextBlockStyle}">
+                            <TextBlock.Text>
+                                <Binding Path="SelectedFileName" />
+                            </TextBlock.Text>
+                            <TextBlock.Visibility>
+                                <Binding Converter="{StaticResource BoolToVisibilityConverter}" Path="HasSelectedFile" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                        <TextBlock HorizontalAlignment="Center"
+                                   Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                                   Style="{ThemeResource CaptionTextBlockStyle}">
+                            <TextBlock.Text>
+                                <Binding Path="ParseErrorMessage" />
+                            </TextBlock.Text>
+                            <TextBlock.Visibility>
+                                <Binding Converter="{StaticResource NullToVisibilityConverter}"
+                                         Path="ParseErrorMessage" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+                <controls:DragDropOverlay x:Name="DragOverlay">
+                    <controls:DragDropOverlay.Title>
+                        <Binding Path="[ImportAccountDialog_Title_ReleaseDrop]" Source="{StaticResource Loc}" />
+                    </controls:DragDropOverlay.Title>
+                    <controls:DragDropOverlay.Subtitle>
+                        <Binding Path="[ImportAccountDialog_Label_SupportedFormat]" Source="{StaticResource Loc}" />
+                    </controls:DragDropOverlay.Subtitle>
+                </controls:DragDropOverlay>
+            </Grid>
+        </Grid>
+        <Grid>
+            <Grid.Visibility>
+                <Binding Converter="{StaticResource BoolToVisibilityConverter}" Path="IsStepPreview" />
+            </Grid.Visibility>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <StackPanel Margin="0,0,0,12" Spacing="4">
+                <TextBlock FontFamily="{StaticResource SoraMediumMixYaHei}"
+                           Style="{ThemeResource SubtitleTextBlockStyle}">
+                    <TextBlock.Text>
+                        <Binding Path="[ImportAccountDialog_Title_Preview]" Source="{StaticResource Loc}" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <TextBlock FontFamily="{StaticResource SoraMediumMixYaHei}" Opacity="0.7"
+                           Style="{ThemeResource CaptionTextBlockStyle}">
+                    <Run>
+                        <Binding Path="[ImportAccountDialog_Label_ParsedPrefix]" Source="{StaticResource Loc}" />
+                    </Run>
+                    <Run FontWeight="Bold">
+                        <Binding Path="ParsedCount" />
+                    </Run>
+                    <Run>
+                        <Binding Path="[ImportAccountDialog_Label_ParsedSuffix]" Source="{StaticResource Loc}" />
+                    </Run>
+                </TextBlock>
+            </StackPanel>
+            <ListView Grid.Row="1" Background="#00FFFFFF" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                      BorderThickness="1,1,1,1" CornerRadius="8" SelectionMode="None">
+                <ListView.ItemsSource>
+                    <Binding Path="ParsedAccounts" />
+                </ListView.ItemsSource>
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="12,8,12,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center" Spacing="2">
+                                <TextBlock FontWeight="SemiBold">
+                                    <TextBlock.Text>
+                                        <Binding Path="UserId" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                <TextBlock Opacity="0.7" Style="{ThemeResource CaptionTextBlockStyle}">
+                                    <Run>
+                                        <Binding Path="Platform" />
+                                    </Run>
+                                    <Run Text=" · " />
+                                    <Run>
+                                        <Binding Path="Type" />
+                                    </Run>
+                                    <Run Text=" · " />
+                                    <Run>
+                                        <Binding Path="Username" />
+                                    </Run>
+                                </TextBlock>
+                            </StackPanel>
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </Grid>
+        <Grid>
+            <Grid.Visibility>
+                <Binding Converter="{StaticResource BoolToVisibilityConverter}" Path="IsStepDone" />
+            </Grid.Visibility>
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="16">
+                <FontIcon HorizontalAlignment="Center" FontSize="52"
+                          Foreground="{ThemeResource SystemFillColorSuccessBrush}" Glyph="" />
+                <StackPanel HorizontalAlignment="Center" Spacing="6">
+                    <TextBlock HorizontalAlignment="Center" FontFamily="{StaticResource SoraMediumMixYaHei}"
+                               Style="{ThemeResource SubtitleTextBlockStyle}">
+                        <TextBlock.Text>
+                            <Binding Path="[ImportAccountDialog_Title_Complete]" Source="{StaticResource Loc}" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBlock HorizontalAlignment="Center" FontFamily="{StaticResource SoraMediumMixYaHei}"
+                               Opacity="0.7" Style="{ThemeResource CaptionTextBlockStyle}">
+                        <Run>
+                            <Binding Path="[ImportAccountDialog_Label_ImportedPrefix]" Source="{StaticResource Loc}" />
+                        </Run>
+                        <Run FontWeight="Bold">
+                            <Binding Path="ImportedCount" />
+                        </Run>
+                        <Run>
+                            <Binding Path="[ImportAccountDialog_Label_ImportedMiddle]" Source="{StaticResource Loc}" />
+                        </Run>
+                        <Run FontWeight="Bold">
+                            <Binding Path="SkippedCount" />
+                        </Run>
+                        <Run>
+                            <Binding Path="[ImportAccountDialog_Label_ImportedSuffix]" Source="{StaticResource Loc}" />
+                        </Run>
+                    </TextBlock>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</ContentDialog>

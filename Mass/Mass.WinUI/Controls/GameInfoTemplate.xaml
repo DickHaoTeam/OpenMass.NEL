@@ -1,0 +1,46 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:icons="using:FluentIcons.WinUI">
+    <DataTemplate x:Key="GameInfoTemplate">
+        <StackPanel Orientation="Horizontal" Spacing="10">
+            <StackPanel Orientation="Horizontal" Spacing="4">
+                <StackPanel.Visibility>
+                    <Binding Converter="{StaticResource BoolToVisibilityConverter}" Mode="OneWay"
+                             Path="ShowPlayerCount" />
+                </StackPanel.Visibility>
+                <icons:FluentIcon Margin="-2,0,0,0" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"
+                                  Icon="Person" />
+                <TextBlock Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}">
+                    <TextBlock.Text>
+                        <Binding Mode="OneWay" Path="PlayerCountText" />
+                    </TextBlock.Text>
+                </TextBlock>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="4">
+                <StackPanel.Visibility>
+                    <Binding Converter="{StaticResource BoolToVisibilityConverter}" Mode="OneWay"
+                             Path="HasRentalMinLevel" />
+                </StackPanel.Visibility>
+                <icons:FluentIcon Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" Icon="RibbonStar" />
+                <TextBlock Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}">
+                    <TextBlock.Text>
+                        <Binding Mode="OneWay" Path="RentalMinLevel" />
+                    </TextBlock.Text>
+                </TextBlock>
+            </StackPanel>
+            <icons:FluentIcon Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" Icon="LockClosed">
+                <icons:FluentIcon.Visibility>
+                    <Binding Converter="{StaticResource BoolToVisibilityConverter}" Mode="OneWay"
+                             Path="HasRentalPassword" />
+                </icons:FluentIcon.Visibility>
+            </icons:FluentIcon>
+            <StackPanel Orientation="Horizontal" Spacing="4">
+                <icons:FluentIcon Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" Icon="ServerPlay" />
+                <TextBlock Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}">
+                    <TextBlock.Text>
+                        <Binding Mode="OneWay" Path="Version" />
+                    </TextBlock.Text>
+                </TextBlock>
+            </StackPanel>
+        </StackPanel>
+    </DataTemplate>
+</ResourceDictionary>

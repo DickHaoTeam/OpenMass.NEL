@@ -1,0 +1,19 @@
+<Solution>
+    <Configurations>
+        <Platform Name="Any CPU"/>
+        <Platform Name="x64"/>
+        <Platform Name="x86"/>
+    </Configurations>
+    <Project Path="Mass.Application.Desktop/Mass.Application.Desktop.csproj"/>
+    <Project Path="Mass.Application.Mobile/Mass.Application.Mobile.csproj"/>
+    <Project Path="Mass.Application/Mass.Application.csproj"/>
+    <Project Path="Mass.Bedrock.Proxy/Mass.Bedrock.Proxy.csproj"/>
+    <Project Path="Mass.Common/Mass.Common.csproj"/>
+    <Project Path="Mass.Domain.Desktop/Mass.Domain.Desktop.csproj"/>
+    <Project Path="Mass.Domain.Mobile/Mass.Domain.Mobile.csproj"/>
+    <Project Path="Mass.Domain/Mass.Domain.csproj"/>
+    <Project Path="Mass.Game.Launcher/Mass.Game.Launcher.csproj"/>
+    <Project Path="Mass.Game.Proxy/Mass.Game.Proxy.csproj"/>
+    <Project Path="Mass.WinUI/Mass.WinUI.csproj"/>
+    <Project Path="Matrix.Core/Matrix.Core.csproj"/>
+</Solution>

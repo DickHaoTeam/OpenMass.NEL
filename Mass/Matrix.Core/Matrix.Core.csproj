@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <AssemblyName>Matrix.Core</AssemblyName>
+        <RootNamespace>Matrix.Core</RootNamespace>
+        <TargetFramework>net10.0</TargetFramework>
+        <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+        <LangVersion>latest</LangVersion>
+        <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+        <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+        <Nullable>enable</Nullable>
+        <FastWin32Path Condition="'$(FastWin32Path)' == ''">$(MSBuildThisFileDirectory)..\lib\FastWin32.dll</FastWin32Path>
+    </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\Mass.Application\Mass.Application.csproj"/>
+        <ProjectReference Include="..\Mass.Application.Desktop\Mass.Application.Desktop.csproj"/>
+        <ProjectReference Include="..\Mass.Common\Mass.Common.csproj"/>
+        <ProjectReference Include="..\Mass.Domain\Mass.Domain.csproj"/>
+        <ProjectReference Include="..\Mass.Domain.Desktop\Mass.Domain.Desktop.csproj"/>
+        <ProjectReference Include="..\Mass.Game.Launcher\Mass.Game.Launcher.csproj"/>
+        <ProjectReference Include="..\Mass.Game.Proxy\Mass.Game.Proxy.csproj"/>
+    </ItemGroup>
+    <ItemGroup>
+        <PackageReference Include="DotNetty.Buffers" Version="0.7.6"/>
+        <PackageReference Include="DotNetty.Codecs" Version="0.7.6"/>
+        <PackageReference Include="DotNetty.Common" Version="0.7.6"/>
+        <PackageReference Include="DotNetty.Transport" Version="0.7.6"/>
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.1"/>
+        <PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.1"/>
+        <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.3"/>
+        <PackageReference Include="Microsoft.Extensions.Options" Version="8.0.2"/>
+        <PackageReference Include="MsgPack.Cli" Version="1.0.1"/>
+        <PackageReference Include="Serilog" Version="4.3.0"/>
+    </ItemGroup>
+    <ItemGroup>
+        <Reference Include="FastWin32">
+            <HintPath>$(FastWin32Path)</HintPath>
+            <Private>true</Private>
+        </Reference>
+    </ItemGroup>
+</Project>
+

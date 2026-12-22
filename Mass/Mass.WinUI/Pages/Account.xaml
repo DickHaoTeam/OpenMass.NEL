@@ -1,0 +1,183 @@
+<Page x:Class="Mass.WinUI.Pages.Account" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:animations="using:CommunityToolkit.WinUI.Animations"
+      xmlns:controls="using:CommunityToolkit.WinUI.Controls"
+      xmlns:icons="using:FluentIcons.WinUI" xmlns:local="using:Mass.WinUI.Controls"
+      xmlns:vm="using:Mass.WinUI.ViewModels" x:Name="PageRoot">
+    <Page.DataContext>
+        <vm:AccountViewModel />
+    </Page.DataContext>
+    <Page.Resources>
+        <animations:ImplicitAnimationSet x:Key="ShowTransitions">
+            <animations:OffsetAnimation Duration="0:0:0.4" EasingMode="EaseOut" From="24,0,0" To="0" />
+            <animations:OpacityAnimation Duration="0:0:0.2" EasingMode="EaseOut" From="0" To="1" />
+        </animations:ImplicitAnimationSet>
+        <animations:ImplicitAnimationSet x:Key="HideTransitions">
+            <animations:OffsetAnimation Duration="0:0:0.2" EasingMode="EaseOut" From="0,0,0" To="-24,0,0" />
+            <animations:OpacityAnimation Duration="0:0:0.1" EasingMode="EaseOut" From="1" To="0" />
+        </animations:ImplicitAnimationSet>
+    </Page.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Margin="32,32,32,4" Orientation="Horizontal" Spacing="8">
+            <icons:FluentIcon Margin="0,2,0,0" VerticalAlignment="Center" FontSize="28" Icon="Person" IconSize="Size28" />
+            <TextBlock VerticalAlignment="Center" FontFamily="{StaticResource SoraMediumMixYaHei}" FontSize="22">
+                <TextBlock.Text>
+                    <Binding Path="[Account_Title]" Source="{StaticResource Loc}" />
+                </TextBlock.Text>
+            </TextBlock>
+        </StackPanel>
+        <Grid Grid.Row="1">
+            <Border Margin="32,8,32,24" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultSolidBrush}" BorderThickness="1,1,1,1"
+                    CornerRadius="{ThemeResource OverlayCornerRadius}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <controls:LayoutTransformControl HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                     RenderTransformOrigin="0.5,0.5">
+                        <controls:LayoutTransformControl.Transform>
+                            <ScaleTransform ScaleX="1.1" ScaleY="1.1" />
+                        </controls:LayoutTransformControl.Transform>
+                        <controls:LayoutTransformControl.Child>
+                            <controls:Segmented Margin="8,8,0,0" HorizontalAlignment="Center" CanBeScrollAnchor="False">
+                                <controls:Segmented.SelectedIndex>
+                                    <Binding Mode="TwoWay" Path="CurrentDisplayPage" />
+                                </controls:Segmented.SelectedIndex>
+                                <controls:Segmented.Resources>
+                                    <Style TargetType="controls:SegmentedItem">
+                                        <Setter Property="FontFamily" Value="{StaticResource SoraMediumMixYaHei}" />
+                                    </Style>
+                                </controls:Segmented.Resources>
+                                <controls:Segmented.Items>
+                                    <controls:SegmentedItem IsSelected="True">
+                                        <controls:SegmentedItem.Icon>
+                                            <icons:FluentIcon Icon="Desktop" />
+                                        </controls:SegmentedItem.Icon>
+                                        <Binding Path="[Account_Tab_Desktop]" Source="{StaticResource Loc}" />
+                                    </controls:SegmentedItem>
+                                    <controls:SegmentedItem>
+                                        <controls:SegmentedItem.Icon>
+                                            <icons:FluentIcon Icon="Phone" />
+                                        </controls:SegmentedItem.Icon>
+                                        <Binding Path="[Account_Tab_Mobile]" Source="{StaticResource Loc}" />
+                                    </controls:SegmentedItem>
+                                </controls:Segmented.Items>
+                            </controls:Segmented>
+                        </controls:LayoutTransformControl.Child>
+                    </controls:LayoutTransformControl>
+                    <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,10,10,0" Orientation="Horizontal" Spacing="12">
+                        <Button VerticalAlignment="Stretch" Style="{StaticResource AccentButtonStyle}"
+                                AutomationProperties.Name="{Binding [Account_Button_CreateNew], Source={StaticResource Loc}}">
+
+                            <Button.Command>
+                                <Binding Path="CreateAccountCommand" />
+                            </Button.Command>
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <SymbolIcon Symbol="Add" />
+                                <TextBlock FontFamily="{StaticResource SoraMediumMixYaHei}">
+                                    <TextBlock.Text>
+                                        <Binding Path="[Account_Button_CreateNew]" Source="{StaticResource Loc}" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </StackPanel>
+                        </Button>
+                        <Button VerticalAlignment="Stretch"
+                                AutomationProperties.Name="{Binding [Account_Button_Import], Source={StaticResource Loc}}">
+
+                            <Button.Command>
+                                <Binding Path="ImportAccountsCommand" />
+                            </Button.Command>
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <SymbolIcon Symbol="Download" />
+                                <TextBlock FontFamily="{StaticResource SoraMediumMixYaHei}">
+                                    <TextBlock.Text>
+                                        <Binding Path="[Account_Button_Import]" Source="{StaticResource Loc}" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="RandomButton" VerticalAlignment="Stretch"
+                                AutomationProperties.Name="{Binding [Account_Button_Random4399], Source={StaticResource Loc}}">
+
+                            <Button.IsEnabled>
+                                <Binding Converter="{StaticResource BoolNegationConverter}"
+                                         Path="LoginRandomCommand.IsRunning" />
+                            </Button.IsEnabled>
+                            <Button.Command>
+                                <Binding Path="LoginRandomCommand" />
+                            </Button.Command>
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Grid Width="24" Height="24">
+                                    <SymbolIcon Symbol="Shuffle">
+                                        <SymbolIcon.Visibility>
+                                            <Binding Converter="{StaticResource BoolToVisibilityConverter}"
+                                                     ElementName="RandomButton" Path="IsEnabled" />
+                                        </SymbolIcon.Visibility>
+                                    </SymbolIcon>
+                                    <ProgressRing Grid.Column="0" Width="24" Height="24">
+                                        <ProgressRing.IsActive>
+                                            <Binding Converter="{StaticResource BoolNegationConverter}"
+                                                     ElementName="RandomButton" Mode="OneWay" Path="IsEnabled" />
+                                        </ProgressRing.IsActive>
+                                        <ProgressRing.Visibility>
+                                            <Binding Converter="{StaticResource BoolNegationConverter}"
+                                                     ElementName="RandomButton" Path="IsEnabled" />
+                                        </ProgressRing.Visibility>
+                                    </ProgressRing>
+                                </Grid>
+                                <TextBlock VerticalAlignment="Center" FontFamily="{StaticResource SoraMediumMixYaHei}">
+                                    <TextBlock.Text>
+                                        <Binding Path="[Account_Button_Random4399]" Source="{StaticResource Loc}" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                    <Grid Grid.Row="1" Grid.ColumnSpan="3" Margin="0,8,0,0">
+                        <controls:SwitchPresenter Grid.Row="0" Grid.ColumnSpan="2" TargetType="x:Int32">
+                            <controls:SwitchPresenter.Value>
+                                <Binding Mode="TwoWay" Path="CurrentDisplayPage" />
+                            </controls:SwitchPresenter.Value>
+                            <controls:SwitchPresenter.SwitchCases>
+                                <controls:Case Value="0">
+                                    <local:AccountTable
+                                        animations:Implicit.HideAnimations="{StaticResource HideTransitions}"
+                                        animations:Implicit.ShowAnimations="{StaticResource ShowTransitions}">
+                                        <local:AccountTable.ItemsSource>
+                                            <Binding Path="DesktopAccounts" />
+                                        </local:AccountTable.ItemsSource>
+                                        <local:AccountTable.ParentDataContext>
+                                            <Binding />
+                                        </local:AccountTable.ParentDataContext>
+                                    </local:AccountTable>
+                                </controls:Case>
+                                <controls:Case Value="1">
+                                    <local:AccountTable
+                                        animations:Implicit.HideAnimations="{StaticResource HideTransitions}"
+                                        animations:Implicit.ShowAnimations="{StaticResource ShowTransitions}">
+                                        <local:AccountTable.ItemsSource>
+                                            <Binding Path="MobileAccounts" />
+                                        </local:AccountTable.ItemsSource>
+                                        <local:AccountTable.ParentDataContext>
+                                            <Binding />
+                                        </local:AccountTable.ParentDataContext>
+                                    </local:AccountTable>
+                                </controls:Case>
+                            </controls:SwitchPresenter.SwitchCases>
+                        </controls:SwitchPresenter>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>

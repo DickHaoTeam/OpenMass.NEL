@@ -1,0 +1,331 @@
+<Window x:Class="Mass.WinUI.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:animations="using:CommunityToolkit.WinUI.Animations" xmlns:controls="using:Mass.WinUI.Controls"
+        xmlns:ctcontrols="using:CommunityToolkit.WinUI.Controls"
+        xmlns:icons="using:FluentIcons.WinUI" xmlns:media="using:CommunityToolkit.WinUI.Media"
+        xmlns:ui="using:CommunityToolkit.WinUI" xmlns:vm="using:Mass.WinUI.ViewModels" Title="Mass.WinUI">
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+    <Grid>
+        <Grid x:Name="LoginOverlay">
+            <Grid.Resources>
+                <animations:ImplicitAnimationSet x:Key="ShowTransitions">
+                    <animations:OffsetAnimation Duration="0:0:0.35" EasingMode="EaseOut" From="0,20,0" To="0" />
+                    <animations:OpacityAnimation Duration="0:0:0.2" EasingMode="EaseOut" From="0" To="1" />
+                </animations:ImplicitAnimationSet>
+                <animations:ImplicitAnimationSet x:Key="HideTransitions">
+                    <animations:OffsetAnimation Duration="0:0:0.2" EasingMode="EaseOut" From="0" To="0,20,0" />
+                    <animations:OpacityAnimation Duration="0:0:0.1" EasingMode="EaseOut" From="1" To="0" />
+                </animations:ImplicitAnimationSet>
+            </Grid.Resources>
+            <Grid.DataContext>
+                <vm:LoginWindowViewModel />
+            </Grid.DataContext>
+            <Border Width="420" HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultSolidBrush}" BorderThickness="1,1,1,1"
+                    CornerRadius="14">
+                <ui:Effects.Shadow>
+                    <media:AttachedCardShadow BlurRadius="32" Color="#FF000000" Offset="0,12" Opacity="0.15" />
+                </ui:Effects.Shadow>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Margin="28,28,28,0" Spacing="4">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <Image Height="32" VerticalAlignment="Center" Source="{ThemeResource AppLogo}"
+                                   Stretch="Uniform" />
+                            <TextBlock VerticalAlignment="Center" FontFamily="{StaticResource SoraMedium}"
+                                       FontSize="22" Text="Mass Infinity" />
+                        </StackPanel>
+                        <TextBlock Margin="0,2,0,0" FontFamily="{StaticResource SoraMediumMixYaHei}" FontSize="13"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                            <TextBlock.Text>
+                                <Binding Path="[Login_Title_Subtitle]" Source="{StaticResource Loc}" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </StackPanel>
+                    <ctcontrols:Segmented x:Name="LoginSegmented" Grid.Row="1" Margin="28,20,28,0"
+                                          HorizontalAlignment="Stretch" SelectedIndex="0">
+                        <ctcontrols:Segmented.IsEnabled>
+                            <Binding Converter="{StaticResource BoolNegationConverter}" Mode="OneWay"
+                                     Path="SecurityCommand.IsRunning" />
+                        </ctcontrols:Segmented.IsEnabled>
+                        <ctcontrols:Segmented.Resources>
+                            <Style TargetType="ctcontrols:SegmentedItem">
+                                <Setter Property="FontFamily" Value="{StaticResource SoraMediumMixYaHei}" />
+                            </Style>
+                        </ctcontrols:Segmented.Resources>
+                        <ctcontrols:Segmented.Items>
+                            <ctcontrols:SegmentedItem>
+                                <Binding Path="[Login_Button_Login]" Source="{StaticResource Loc}" />
+                            </ctcontrols:SegmentedItem>
+                            <ctcontrols:SegmentedItem>
+                                <Binding Path="[Register_Button_Register]" Source="{StaticResource Loc}" />
+                            </ctcontrols:SegmentedItem>
+                        </ctcontrols:Segmented.Items>
+                    </ctcontrols:Segmented>
+                    <ctcontrols:SwitchPresenter Grid.Row="2" TargetType="x:Int32">
+                        <ctcontrols:SwitchPresenter.Value>
+                            <Binding ElementName="LoginSegmented" Mode="OneWay" Path="SelectedIndex" />
+                        </ctcontrols:SwitchPresenter.Value>
+                        <ctcontrols:SwitchPresenter.SwitchCases>
+                            <ctcontrols:Case Value="0">
+                                <Grid animations:Implicit.HideAnimations="{StaticResource HideTransitions}"
+                                      animations:Implicit.ShowAnimations="{StaticResource ShowTransitions}">
+                                    <StackPanel Margin="28,18,28,0" Spacing="6">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <icons:FluentIcon VerticalAlignment="Center" FontSize="14"
+                                                              Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                              Icon="Person" />
+                                            <TextBlock FontFamily="{StaticResource SoraMediumMixYaHei}" FontSize="13"
+                                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                                                <TextBlock.Text>
+                                                    <Binding Path="[Login_Label_Account]" Source="{StaticResource Loc}" />
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                        </StackPanel>
+                                        <TextBox FontFamily="{StaticResource SoraMediumMixYaHei}">
+                                            <TextBox.PlaceholderText>
+                                                <Binding Path="[Login_Placeholder_Username]"
+                                                         Source="{StaticResource Loc}" />
+                                            </TextBox.PlaceholderText>
+                                            <TextBox.IsEnabled>
+                                                <Binding Converter="{StaticResource BoolNegationConverter}"
+                                                         Mode="OneWay" Path="SecurityCommand.IsRunning" />
+                                            </TextBox.IsEnabled>
+                                            <TextBox.Text>
+                                                <Binding Mode="TwoWay" Path="InputUsername"
+                                                         UpdateSourceTrigger="PropertyChanged" />
+                                            </TextBox.Text>
+                                        </TextBox>
+                                        <StackPanel Margin="0,12,0,0" Orientation="Horizontal" Spacing="6">
+                                            <icons:FluentIcon VerticalAlignment="Center" FontSize="14"
+                                                              Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                              Icon="LockClosed" />
+                                            <TextBlock FontFamily="{StaticResource SoraMediumMixYaHei}" FontSize="13"
+                                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                                                <TextBlock.Text>
+                                                    <Binding Path="[Login_Label_Password]"
+                                                             Source="{StaticResource Loc}" />
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                        </StackPanel>
+                                        <PasswordBox FontFamily="{StaticResource SoraMediumMixYaHei}">
+                                            <PasswordBox.PlaceholderText>
+                                                <Binding Path="[Login_Placeholder_Password]"
+                                                         Source="{StaticResource Loc}" />
+                                            </PasswordBox.PlaceholderText>
+                                            <PasswordBox.IsEnabled>
+                                                <Binding Converter="{StaticResource BoolNegationConverter}"
+                                                         Mode="OneWay" Path="SecurityCommand.IsRunning" />
+                                            </PasswordBox.IsEnabled>
+                                            <PasswordBox.Password>
+                                                <Binding Mode="TwoWay" Path="InputPassword"
+                                                         UpdateSourceTrigger="PropertyChanged" />
+                                            </PasswordBox.Password>
+                                        </PasswordBox>
+                                        <Button Margin="0,20,0,0" Padding="12,10,12,10" HorizontalAlignment="Stretch"
+                                                CommandParameter="Login" Style="{StaticResource AccentButtonStyle}"
+                                                AutomationProperties.Name="{Binding [Login_Button_Login], Source={StaticResource Loc}}">
+
+                                            <Button.Command>
+                                                <Binding Path="SecurityCommand" />
+                                            </Button.Command>
+                                            <Button.IsEnabled>
+                                                <Binding Converter="{StaticResource BoolNegationConverter}"
+                                                         Mode="OneWay" Path="SecurityCommand.IsRunning" />
+                                            </Button.IsEnabled>
+                                            <Grid>
+                                                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal"
+                                                            Spacing="8">
+                                                    <StackPanel.Visibility>
+                                                        <Binding Converter="{StaticResource BoolToVisibilityConverter}"
+                                                                 ConverterParameter="True"
+                                                                 Path="SecurityCommand.IsRunning" />
+                                                    </StackPanel.Visibility>
+                                                    <icons:FluentIcon FontSize="16" Icon="ArrowRight" />
+                                                    <TextBlock FontFamily="{StaticResource SoraMediumMixYaHei}">
+                                                        <TextBlock.Text>
+                                                            <Binding Path="[Login_Button_Login]"
+                                                                     Source="{StaticResource Loc}" />
+                                                        </TextBlock.Text>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal"
+                                                            Spacing="8">
+                                                    <StackPanel.Visibility>
+                                                        <Binding Converter="{StaticResource BoolToVisibilityConverter}"
+                                                                 Path="SecurityCommand.IsRunning" />
+                                                    </StackPanel.Visibility>
+                                                    <ProgressRing Width="16" Height="16"
+                                                                  Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                                                                  IsActive="True" />
+                                                    <TextBlock FontFamily="{StaticResource SoraMediumMixYaHei}">
+                                                        <TextBlock.Text>
+                                                            <Binding Path="[Login_Button_Logging]"
+                                                                     Source="{StaticResource Loc}" />
+                                                        </TextBlock.Text>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+                            </ctcontrols:Case>
+                            <ctcontrols:Case Value="1">
+                                <Grid animations:Implicit.HideAnimations="{StaticResource HideTransitions}"
+                                      animations:Implicit.ShowAnimations="{StaticResource ShowTransitions}">
+                                    <StackPanel Margin="28,18,28,0" Spacing="6">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <icons:FluentIcon VerticalAlignment="Center" FontSize="14"
+                                                              Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                              Icon="Person" />
+                                            <TextBlock FontFamily="{StaticResource SoraMediumMixYaHei}" FontSize="13"
+                                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                                                <TextBlock.Text>
+                                                    <Binding Path="[Login_Label_Account]" Source="{StaticResource Loc}" />
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                        </StackPanel>
+                                        <TextBox FontFamily="{StaticResource SoraMediumMixYaHei}">
+                                            <TextBox.PlaceholderText>
+                                                <Binding Path="[Login_Placeholder_Username]"
+                                                         Source="{StaticResource Loc}" />
+                                            </TextBox.PlaceholderText>
+                                            <TextBox.IsEnabled>
+                                                <Binding Converter="{StaticResource BoolNegationConverter}"
+                                                         Mode="OneWay" Path="SecurityCommand.IsRunning" />
+                                            </TextBox.IsEnabled>
+                                            <TextBox.Text>
+                                                <Binding Mode="TwoWay" Path="InputUsername"
+                                                         UpdateSourceTrigger="PropertyChanged" />
+                                            </TextBox.Text>
+                                        </TextBox>
+                                        <StackPanel Margin="0,12,0,0" Orientation="Horizontal" Spacing="6">
+                                            <icons:FluentIcon VerticalAlignment="Center" FontSize="14"
+                                                              Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                              Icon="LockClosed" />
+                                            <TextBlock FontFamily="{StaticResource SoraMediumMixYaHei}" FontSize="13"
+                                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                                                <TextBlock.Text>
+                                                    <Binding Path="[Login_Label_Password]"
+                                                             Source="{StaticResource Loc}" />
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                        </StackPanel>
+                                        <PasswordBox FontFamily="{StaticResource SoraMediumMixYaHei}">
+                                            <PasswordBox.PlaceholderText>
+                                                <Binding Path="[Register_Placeholder_Password]"
+                                                         Source="{StaticResource Loc}" />
+                                            </PasswordBox.PlaceholderText>
+                                            <PasswordBox.IsEnabled>
+                                                <Binding Converter="{StaticResource BoolNegationConverter}"
+                                                         Mode="OneWay" Path="SecurityCommand.IsRunning" />
+                                            </PasswordBox.IsEnabled>
+                                            <PasswordBox.Password>
+                                                <Binding Mode="TwoWay" Path="InputPassword"
+                                                         UpdateSourceTrigger="PropertyChanged" />
+                                            </PasswordBox.Password>
+                                        </PasswordBox>
+                                        <StackPanel Margin="0,12,0,0" Orientation="Horizontal" Spacing="6">
+                                            <icons:FluentIcon VerticalAlignment="Center" FontSize="14"
+                                                              Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                              Icon="PeopleAdd" />
+                                            <TextBlock FontFamily="{StaticResource SoraMediumMixYaHei}" FontSize="13"
+                                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                                                <TextBlock.Text>
+                                                    <Binding Path="[Register_Label_InviteCode]"
+                                                             Source="{StaticResource Loc}" />
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                        </StackPanel>
+                                        <TextBox CharacterCasing="Upper"
+                                                 FontFamily="{StaticResource SoraMediumMixYaHei}" MaxLength="8">
+                                            <TextBox.PlaceholderText>
+                                                <Binding Path="[Register_Placeholder_InviteCode]"
+                                                         Source="{StaticResource Loc}" />
+                                            </TextBox.PlaceholderText>
+                                            <TextBox.IsEnabled>
+                                                <Binding Converter="{StaticResource BoolNegationConverter}"
+                                                         Mode="OneWay" Path="SecurityCommand.IsRunning" />
+                                            </TextBox.IsEnabled>
+                                            <TextBox.Text>
+                                                <Binding Mode="TwoWay" Path="InputInviteCode"
+                                                         UpdateSourceTrigger="PropertyChanged" />
+                                            </TextBox.Text>
+                                        </TextBox>
+                                        <Button Margin="0,20,0,0" Padding="12,10,12,10" HorizontalAlignment="Stretch"
+                                                CommandParameter="Register" Style="{StaticResource AccentButtonStyle}"
+                                                AutomationProperties.Name="{Binding [Register_Button_Register], Source={StaticResource Loc}}">
+
+                                            <Button.Command>
+                                                <Binding Path="SecurityCommand" />
+                                            </Button.Command>
+                                            <Button.IsEnabled>
+                                                <Binding Converter="{StaticResource BoolNegationConverter}"
+                                                         Mode="OneWay" Path="SecurityCommand.IsRunning" />
+                                            </Button.IsEnabled>
+                                            <Grid>
+                                                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal"
+                                                            Spacing="8">
+                                                    <StackPanel.Visibility>
+                                                        <Binding Converter="{StaticResource BoolToVisibilityConverter}"
+                                                                 ConverterParameter="True"
+                                                                 Path="SecurityCommand.IsRunning" />
+                                                    </StackPanel.Visibility>
+                                                    <icons:FluentIcon FontSize="16" Icon="PersonAdd" />
+                                                    <TextBlock FontFamily="{StaticResource SoraMediumMixYaHei}">
+                                                        <TextBlock.Text>
+                                                            <Binding Path="[Register_Button_Register]"
+                                                                     Source="{StaticResource Loc}" />
+                                                        </TextBlock.Text>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal"
+                                                            Spacing="8">
+                                                    <StackPanel.Visibility>
+                                                        <Binding Converter="{StaticResource BoolToVisibilityConverter}"
+                                                                 Path="SecurityCommand.IsRunning" />
+                                                    </StackPanel.Visibility>
+                                                    <ProgressRing Width="16" Height="16"
+                                                                  Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                                                                  IsActive="True" />
+                                                    <TextBlock FontFamily="{StaticResource SoraMediumMixYaHei}">
+                                                        <TextBlock.Text>
+                                                            <Binding Path="[Register_Button_Registering]"
+                                                                     Source="{StaticResource Loc}" />
+                                                        </TextBlock.Text>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+                            </ctcontrols:Case>
+                        </ctcontrols:SwitchPresenter.SwitchCases>
+                    </ctcontrols:SwitchPresenter>
+                    <StackPanel Grid.Row="3" Margin="28,16,28,24" HorizontalAlignment="Center" Orientation="Horizontal"
+                                Spacing="6">
+                        <icons:FluentIcon VerticalAlignment="Center" FontSize="14"
+                                          Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                          Icon="ShieldCheckmark" />
+                        <TextBlock VerticalAlignment="Center" FontFamily="{StaticResource SoraMediumMixYaHei}"
+                                   FontSize="12" Foreground="{ThemeResource TextFillColorTertiaryBrush}">
+                            <TextBlock.Text>
+                                <Binding Path="[Login_Label_Security]" Source="{StaticResource Loc}" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <controls:NotificationPanel x:Name="LoginNotificationPanel" Margin="0,0,16,16" HorizontalAlignment="Right"
+                                        VerticalAlignment="Bottom" IsHitTestVisible="True" />
+        </Grid>
+    </Grid>
+</Window>
